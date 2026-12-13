@@ -5,248 +5,340 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>鸡尾酒配方库 · 中文检索版</title>
-<style>:root {
-  color-scheme: dark;
-  --ground: #0a0a0a;
-  --side: #111111;
-  --panel: #151413;
-  --raised: #1d1b18;
-  --line: #36312b;
-  --ink: #f3eee6;
-  --muted: #bdb2a6;
-  --gold: #e9ba83;
-  --gold-deep: #2f241b;
-  --radius: 18px;
-  --sidebar-width: 290px;
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#131210; --paper:#1c1a17; --line:#35322d; --ink:#f6f0e6; --muted:#b9b1a4;
+  --gold:#efba74; --tint:#382b1d; --rail:clamp(222px,17.6vw,296px);
+  --list:clamp(402px,35vw,630px); --pad:clamp(24px,2.5vw,56px);
+  --bar:76px; --inset:clamp(18px,1.75vw,36px);
 }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.7 "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
-button, input, select { font: inherit; }
-a { color: var(--gold); text-underline-offset: 4px; }
-a:hover { color: #ffe1b7; }
-:focus-visible { outline: 2px solid #ffca8e; outline-offset: 4px; }
-button { color: inherit; cursor: pointer; }
-h1, h2, h3, h4, p { margin: 0; }
-h1, h2, h3, h4 { line-height: 1.25; }
-svg { display: block; }
-.shell { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
-.skip-link { position: fixed; z-index: 12; left: 1rem; top: 1rem; transform: translateY(-180%); background: var(--gold); color: #16110b; padding: 8px 16px; }
-.skip-link:focus { transform: none; }
-.sidebar { height: 100vh; height: 100dvh; position: sticky; top: 0; background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
-.side-head { padding: 26px 21px 16px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: .055em; }
-.brand-mark { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 11px; border: 1px solid #674a30; color: var(--gold); background: #241a12; }
-.brand-mark svg { width: 22px; height: 22px; }
-.search { display: flex; gap: 9px; align-items: center; background: #080808; border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; margin-top: 20px; color: var(--muted); }
-.search:focus-within { border-color: #96714c; }
-.search input { padding: 5px 0; width: 100%; min-width: 0; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 14px; }
-.search input::placeholder { color: #ac9d8e; }
-.search input:focus-visible { outline: 0; }
-.search svg { width: 17px; height: 17px; flex: none; }
-.filters { margin-top: 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.filters select { width: 100%; color: var(--ink); font-size: 12px; padding: 6px; background: #1c1916; border: 1px solid var(--line); border-radius: 7px; }
-.filter-tail { display: flex; justify-content: space-between; align-items: center; min-height: 30px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+* {box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#4e4941 transparent}
+[hidden]{display:none!important}
+body {margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p,ul,fieldset {margin:0;padding:0;border:0}
+button,input,select {color:inherit;font:inherit}
+button,select,summary,a,label:has([type=checkbox]) {cursor:pointer;touch-action:manipulation}
+button {border:0;background:none;padding:0}
+button:disabled {cursor:default;color:#958d82}
+a,button:not(:disabled):hover,summary:hover {color:var(--gold)}
+a {text-underline-offset:4px}
+a:hover {color:#ffdbab}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+svg {width:19px;height:19px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.skip-link {position:fixed;top:-10em;z-index:5;background:var(--bg);padding:12px}
+.skip-link:focus {top:8px;left:8px}
+.bar,main {display:grid;grid-template-columns:var(--rail) var(--list) minmax(0,1fr)}
+.bar {height:var(--bar);align-items:center;border-bottom:1px solid var(--line);background:#181714}
+.brand,.tools,.tools button,search,.search,.heading,h2,.base,.row-name,.traits,.order,.chip,.versions,.versions button,.watch,.source,.recipe-meta,.pantry-actions,.video-actions {display:flex;align-items:center}
+.brand {padding-left:var(--inset);gap:11px;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:.045em;white-space:nowrap}
+.brand svg {width:35px;height:35px;color:var(--gold);stroke-width:1.9}
+search {grid-column:2/4;grid-row:1;width:min(55vw,830px);padding-inline:var(--inset);gap:12px}
+.search,.pantry-search {background:#24221e;border:1px solid #443f37;border-radius:9px;height:44px;padding:0 14px;width:100%;color:var(--muted);gap:12px}
+.search:focus-within {border-color:var(--gold);box-shadow:0 0 0 2px #efba7426}
+.search input {background:none;flex:1;min-width:0;width:100%;border:0;outline:none;color:var(--ink);padding:0}
+input::placeholder {color:#aea69b;opacity:1}
+kbd {display:inline-grid;place-items:center;border:1px solid #565047;min-width:23px;height:23px;border-radius:5px;color:var(--muted);font:14px system-ui}
+.search:has(input:not(:placeholder-shown)) kbd {display:none}
+.tools {grid-column:3;grid-row:1;justify-self:end;gap:22px;margin-right:var(--pad);color:var(--muted);font-size:14px}
+.tools button,#open-filters {gap:8px;height:40px}
+#pantry-open,#open-filters {padding:0 14px;border-radius:8px;border:1px solid #6e5535;color:var(--gold)}
+#pantry-open:hover,#open-filters:hover {background:var(--tint)}
+#stock-count {background:var(--gold);color:var(--bg);border-radius:1em;padding:0 6px;font-size:12px}
+main {height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar))}
+main > *,#filters,#results,.filter-body {min-width:0;min-height:0}
+#rail,#catalog {border-right:1px solid var(--line)}
+#rail {background:#171613}
+#filters,#catalog {display:flex;flex-direction:column;height:100%}
+.heading {gap:12px;min-height:65px;margin:0 var(--inset);border-bottom:1px solid var(--line)}
+.heading button,.order {margin-left:auto;color:var(--muted);font-size:14px;min-height:32px}
+h2 {font-size:18px;gap:10px;letter-spacing:.025em}
+h2 svg {color:var(--gold);width:20px;height:20px}
+#open-filters,#back,#apply,#filter-close {display:none}
+.filter-body,#results,#library {overflow-y:auto;overscroll-behavior:contain}
+.filter-body {padding:0 var(--inset) 24px}
+fieldset {min-inline-size:0;border-bottom:1px solid var(--line);padding-bottom:17px}
+legend {padding:19px 0 10px;font-size:14px;font-weight:600;color:#e4dcd0}
+.base,#more summary,.switches label {font-size:14px;min-height:37px;color:#d6cfc4}
+.base {width:calc(100% + 16px);margin-inline:-8px;padding:0 9px;border-radius:6px;gap:10px}
+.base svg {color:var(--muted);stroke-width:1.45}
+.base span {margin-left:auto;font-size:13px;color:var(--muted)}
+.base:hover,.method:hover {background:var(--paper)}
+.base[aria-pressed=true],.method[aria-pressed=true],.pantry-category[aria-pressed=true] {background:var(--tint);color:var(--gold);border-color:#856337}
+.base[aria-pressed=true] * {color:inherit}
+summary {list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker {display:none}
+summary:after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin:0 4px 0 auto;flex:none}
+details[open]>summary:after {transform:translateY(2px) rotate(225deg)}
+#more summary {color:var(--muted);font-size:13px;justify-content:flex-start;padding-left:2px}
+#more summary:after {margin-left:2px}
+#methods {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.method,.media-choice,.pantry-category {border:1px solid #403c35;background:#201f1c;color:#d7d0c6;border-radius:6px;min-height:34px;font-size:14px}
+.switches {padding-top:13px}
+.switches label {display:flex;align-items:center;justify-content:space-between}
+.switches input {order:1;margin:0;appearance:none;background:#484641;width:32px;height:18px;border-radius:14px;cursor:pointer}
+.switches input:before {content:"";display:block;width:12px;height:12px;border-radius:50%;background:#ede7dc;margin:3px}
+.switches input:checked {background:var(--gold)}
+.switches input:checked:before {transform:translateX(14px);background:#282017}
+#result-count {font-size:14px;color:var(--gold)}
+.order {gap:6px}
+.order svg {width:17px}
+select {appearance:none;background:transparent;border:0;padding:5px 0}
+option {background:var(--paper)}
+#chips {display:flex;gap:6px;flex-wrap:wrap;margin:0 var(--inset);max-height:25%;overflow:auto}
+#chips:not(:empty) {padding:10px 0}
+.chip {color:var(--gold);border:1px solid #775731;background:var(--tint);padding:3px 9px;border-radius:6px;font-size:13px;max-width:100%;gap:7px;white-space:nowrap}
+.chip span,.preview {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#results {flex:1;overflow-anchor:none}
+.row {display:grid;position:relative;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:16px var(--inset);text-decoration:none;font-size:14px;color:var(--ink);align-items:center}
+.row:after {content:"";height:1px;background:#302d28;position:absolute;inset:auto var(--inset) 0}
+.row:hover {background:#221f1a}
+.row[aria-current] {background:linear-gradient(100deg,#3c2d1d,#292119);box-shadow:inset 3px 0 var(--gold)}
+.row[aria-current] strong {color:var(--gold)}
+.row:focus-visible,#library:focus-visible,#results:focus-visible,.chip:focus-visible {outline-offset:-2px}
+.row-name {gap:0 10px;flex-wrap:wrap;overflow-wrap:anywhere;align-items:baseline}
+.row strong {font-size:17px;font-weight:600}
+.en {font:16px/1.35 Georgia,serif;color:#c9bfb0}
+.traits {font-size:13px;color:#d3cbbe;max-width:150px;text-align:right;line-height:1.45}
+.traits span+span {padding-left:10px;margin-left:10px;border-left:1px solid #50483e;flex:none;max-width:6em}
+.preview {color:var(--muted);grid-column:1/-1}
+#empty-results,#no-recipe {color:var(--muted);padding:60px var(--inset);text-align:center}
+#empty-results p {margin-bottom:18px}
+#no-recipe svg {width:50px;height:50px;margin:35px auto 10px;stroke-width:1}
+#library {background:var(--paper);container-type:inline-size}
+@media (scripting:enabled) {
+  body:not(.loaded) #all-cocktails {display:none}
+  body:not(.loaded) #results:before {content:"正在载入酒款…";display:block;padding:var(--inset);color:var(--muted)}
+}
+.recipe {padding:0 var(--pad) 40px}
+.recipe-header {position:relative;isolation:isolate;display:flex;align-items:center;margin:0 calc(-1 * var(--pad));padding:24px var(--pad);min-height:clamp(178px,31cqw,270px);background:linear-gradient(110deg,#211e19,#191713)}
+.recipe-header>div {width:58%;overflow-wrap:anywhere}
+.recipe-header h3 {font-size:clamp(30px,5.3cqw,46px);font-weight:700;letter-spacing:.04em;line-height:1.3}
+.recipe-en {font:italic clamp(21px,3.8cqw,32px)/1.2 Georgia,serif;color:var(--gold);margin-top:4px}
+.recipe-meta {flex-wrap:wrap;gap:3px 14px;color:#ded4c4;font-size:14px;margin-top:18px}
+.recipe-meta span+span:before {content:"";display:inline-block;width:4px;height:4px;background:var(--gold);vertical-align:middle;border-radius:50%;margin-right:14px}
+.photo {display:none;position:absolute;right:0;top:0;height:100%;width:53%;z-index:-1}
+.photo.ready {display:block;overflow:hidden;background:#040203;mask-image:linear-gradient(to right,transparent,#000 35%)}
+.photo img {width:100%;height:148%;position:absolute;inset:-36% 0 auto;object-fit:contain;mask-image:linear-gradient(to right,transparent 12%,#000 35% 65%,transparent 88%)}
+#iba-negroni .photo img {height:100%;inset:0;object-fit:cover;object-position:center 81%;mask-image:none}
+.photo svg {position:absolute;right:14px;bottom:14px;background:#12110fa6;color:#fff;width:32px;height:32px;padding:7px;border-radius:7px}
+.photo:focus-visible svg {outline:2px solid var(--gold)}
+.bar-tools {position:absolute;right:5%;width:39%;height:92%;color:#d3a66d;opacity:.67;z-index:-2}
+.recipe-header:has(.ready) .bar-tools {display:none}
+.versions {gap:12px;border-bottom:1px solid #453e34}
+.versions button {position:relative;justify-content:center;gap:7px;min-height:53px;min-width:78px;color:var(--muted);font-size:16px}
+.versions button[aria-pressed=true] {color:var(--gold);font-weight:600}
+.versions button[aria-pressed=true]:after {content:"";position:absolute;bottom:-1px;height:3px;background:var(--gold);width:100%}
+.recipe-spec {margin:18px 0 14px}
+.version {min-width:0}
+.version-name {color:var(--gold);font-size:16px;margin-bottom:8px}
+.versions + .recipe-spec .version-name {display:none}
+.compare .versions + .recipe-spec .version-name {display:block}
+.caption {display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:0 0 6px}
+.ingredient-list {list-style:none}
+.ingredient-list li {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:16px}
+.amount {color:var(--gold);font-weight:600;text-align:right;flex:none;max-width:48%;font-family:system-ui,"Microsoft YaHei",sans-serif}
+.recipe-steps {color:#e3dbcf;line-height:1.8}
+.recipe-steps:has(p) {padding-top:15px}
+.recipe-steps h4,.label {color:var(--muted);font-size:14px;font-weight:500}
+.recipe-steps h4 {margin-bottom:3px}
+.recipe-steps p+p {margin-top:6px}
+.source {flex-wrap:wrap;gap:5px 15px;justify-content:space-between;margin-top:13px}
+.credit,.watch,.media-links,.video-hint,.name-note,.variant-note {font-size:13px;color:var(--muted)}
+.source a {display:inline-block;min-height:26px;color:inherit;text-decoration:none}
+.source a:after {content:" ↗"}
+.source a:hover {color:var(--gold)}
+.recipe:not(.compare) .watch {display:none}
+.watch {gap:7px;color:var(--gold);min-height:32px}
+.recipe-extras {border-bottom:1px solid #433d34}
+.accordion {border-top:1px solid #433d34}
+.accordion>summary {font-weight:500;min-height:50px}
+.accordion>summary svg {color:var(--gold)}
+.accordion-body,.name-note {padding-bottom:18px}
+.variant h4 {color:var(--gold)}
+.variant p,.variant+.variant {margin-top:10px}
+.video-actions,.pantry-categories,.media-links {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.media-choice,.pantry-category {font-size:13px;padding:5px 10px}
+.media-choice[aria-pressed=true],.primary {background:var(--gold);color:#241808;border-radius:6px}
+.video-frame {border:0;width:100%;aspect-ratio:16/9;background:black}
+.media-links {margin-top:10px}
+@container (min-width:550px) {
+  .compare .recipe-spec {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}
+  .compare .version {display:grid;grid-template-rows:subgrid;grid-row:span var(--total)}
+  .compare .ingredient-list {display:grid;grid-template-rows:subgrid;grid-row:span var(--rows)}
+  .compare .ingredient-list li {font-size:15px}
+  .compare .source {flex-direction:column;align-items:flex-start;justify-content:start}
+  .gap {color:#978e80}
+}
+@container (max-width:549px) {
+  .gap {display:none!important}
+  .compare .version+.version {margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+}
 
-.filter-tail button { border: 0; color: var(--gold); background: transparent; padding: 4px; }
-.side-scroll { overflow-y: auto; flex: 1; min-height: 0; scrollbar-width: thin; scrollbar-color: #5a4d41 transparent; padding: 0 13px 18px; }
-.nav-group { margin-bottom: 8px; }
-.nav-group summary { display: flex; justify-content: space-between; align-items: center; padding: 9px 9px 7px; color: var(--muted); cursor: pointer; font-size: 13px; }
-.nav-group summary::after, .accordion > summary::after { content: ''; display: inline-block; width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); flex: none; }
-.nav-group[open] summary::after, .accordion[open] > summary::after { transform: translateY(-2px) rotate(45deg); }
-.nav-group summary::-webkit-details-marker, .accordion > summary::-webkit-details-marker { display: none; }
-.nav-count { margin-left: auto; margin-right: 13px; font-variant-numeric: tabular-nums; }
-.nav-list { list-style: none; padding: 0; margin: 0; }
-.nav-list a { display: block; padding: 7px 10px 6px; border: 1px solid transparent; border-radius: 8px; line-height: 1.35; font-size: 14px; text-decoration: none; color: var(--ink); overflow-wrap: anywhere; }
-.nav-list a:hover { background: #211b16; }
-.nav-list a[aria-current="location"] { border-color: #61452e; background: #2a2018; color: #ffe0bd; }
-.nav-list small { display: block; font: 12px/1.35 Georgia, "Times New Roman", serif; color: var(--muted); margin-top: 2px; letter-spacing: .018em; }
-.side-footer { color: var(--muted); border-top: 1px solid var(--line); padding: 12px 21px 15px; font-size: 12px; }
-.side-footer a { margin-right: 10px; }
-.mobile-bar, .drawer-shade, .drawer-close { display: none; }
-.main { width: min(100%, 1160px); padding: 44px clamp(20px, 4.5vw, 68px) 68px; margin: 0 auto; min-width: 0; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 36%; gap: 22px; align-items: stretch; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: radial-gradient(ellipse at 87% 5%, #372218, transparent 62%), #151210; }
-.hero-copy { padding: clamp(24px, 5vw, 58px); padding-right: 0; }
-.hero-english { color: var(--gold); font: 15px/1.4 Georgia, serif; letter-spacing: .03em; }
-.hero h1 { font-size: clamp(32px, 5vw, 58px); letter-spacing: -.045em; margin-top: 10px; }
-.hero p { margin-top: 15px; color: #d8cabd; max-width: 36em; font-size: 15px; }
-.quick { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 23px; }
-.quick a, .media-choice, .reset-main { color: var(--gold); background: #251b14; border: 1px solid #63472e; border-radius: 7px; padding: 5px 10px; text-decoration: none; font-size: 13px; }
-.quick a:hover, .media-choice:hover, .reset-main:hover { background: #39291a; }
-.hero-plate { margin: 0; padding: 24px 27px 20px 0; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-.hero-plate a { text-decoration: none; }
-.hero-plate img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: cover; object-position: center 73%; border-radius: 14px; background: #181611; color: var(--muted); }
-.hero-plate figcaption { color: var(--muted); font: 13px/1.3 Georgia, serif; margin-top: 8px; text-align: right; }
-.hero-plate figcaption span { font: 12px/1.3 "Microsoft YaHei", sans-serif; }
-.library-meta { margin: 29px 0 0; }
-.section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; }
-.section-head h2 { font-size: 26px; }
-.section-head .category-en { color: var(--muted); font: 15px/1.4 Georgia, serif; }
-.category { margin-top: 31px; scroll-margin-top: 24px; }
-.category .section-head { margin-bottom: 14px; }
-.recipe { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 16px; padding: clamp(17px, 2.6vw, 29px); scroll-margin-top: 24px; }
-.recipe:target { border-color: #826649; }
-.recipe-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 20px; }
-.recipe h3 { font-size: clamp(24px, 3.1vw, 34px); letter-spacing: -.035em; overflow-wrap: anywhere; }
-.recipe-en { color: var(--gold); margin-top: 4px; font: 17px/1.35 Georgia, "Times New Roman", serif; }
-.recipe-meta { display: flex; flex-wrap: wrap; gap: 6px; }
-.recipe-meta span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 12px; }
-.name-note { margin-top: 11px; color: var(--muted); font-size: 13px; }
-.name-note a { white-space: nowrap; }
-.recipe-spec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; gap: 14px 27px; margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--line); }
-.recipe-spec h4, .variant h4 { font-size: 14px; color: var(--gold); }
-.ingredient-list { list-style: none; margin: 7px 0 0; padding: 0; font-variant-numeric: tabular-nums; }
-.ingredient-list li { padding: 3px 3px 3px 12px; position: relative; }
-.ingredient-list li::before { content: ''; width: 4px; height: 4px; border-radius: 100%; background: #9b7854; position: absolute; left: 0; top: 13px; }
-.recipe-steps p, .variant p { margin-top: 7px; }
-.recipe-steps .credit, .photo-body .credit, .variant .credit { font-size: 13px; color: var(--muted); }
-.recipe-steps .label { color: var(--gold); }
-.recipe-extras { display: grid; gap: 7px; margin-top: 18px; }
-.accordion { background: #191714; border: 1px solid var(--line); border-radius: 9px; min-width: 0; }
-.accordion > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; padding: 8px 12px; font-size: 14px; color: var(--ink); }
-.accordion > summary:hover { color: var(--gold); }
-.accordion-body { padding: 3px 12px 13px; }
-.variant { border-left: 2px solid #7f5837; padding: 6px 13px 10px; margin-top: 7px; }
-.variant + .variant { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
-.variant h4 { font-size: 16px; }
-.variant-note { font-size: 14px; color: var(--muted); }
-.photo-body img { display: block; width: auto; max-width: 100%; max-height: 440px; border-radius: 10px; margin: 6px auto 0; }
-.video-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
-.media-choice[aria-pressed="true"] { background: var(--gold); color: #201508; }
-.video-frame { display: block; width: 100%; aspect-ratio: 16/9; max-height: 580px; border: 0; border-radius: 10px; background: black; }
-.video-hint, .media-links { color: var(--muted); font-size: 13px; }
-.media-links { margin: 8px 0 0; }
-.media-links a { margin-right: 14px; display: inline-block; }
-.empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; margin-top: 22px; }
-.empty p { margin-bottom: 12px; color: var(--muted); }
-.endnote { color: var(--muted); font-size: 13px; margin-top: 34px; }
-.endnote .accordion { max-width: 760px; }
-.endnote p + p { margin-top: 9px; }
-@media (max-width: 1040px) {
-  :root { --sidebar-width: 255px; }
-  .main { padding-inline: 26px; }
-  .hero-copy { padding-left: 25px; }
-  .hero-plate { padding-right: 17px; }
+dialog {background:var(--paper);color:var(--ink);border:1px solid #494337;border-radius:14px;padding:0;width:min(760px,94vw);max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop {background:#060504bd}
+dialog .heading button {height:38px;width:38px;display:grid;place-items:center}
+.help-body,.pantry-body {padding:20px var(--inset);color:#ddd5c8}
+.help-body p+p {margin-top:14px}
+.pantry-hint,#pantry-state {font-size:14px;color:var(--muted)}
+.pantry-controls {display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;margin:16px 0}
+.pantry-search {flex:1 1 220px;color:var(--ink);min-width:0}
+.pantry-list {overflow:auto;max-height:38dvh;padding:12px 2px;border-block:1px solid var(--line)}
+.pantry-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(144px,100%),1fr));gap:4px}
+.pantry-group h3 {font-size:14px;color:var(--gold);margin:8px 0}
+.pantry-option,.pantry-switch {display:flex;align-items:center;gap:7px;min-height:36px;font-size:14px}
+.pantry input[type=checkbox] {accent-color:var(--gold);width:17px;height:17px;flex:none}
+.pantry-actions {margin-top:16px;gap:12px;flex-wrap:wrap}
+.primary {font-weight:600;padding:9px 16px}
+.primary:not(:disabled):hover,.media-choice[aria-pressed=true]:hover {background:#ffd398;color:#241808}
+#pantry-view {margin-left:auto;order:1}
+#pantry-clear {font-size:14px}
+#lightbox {width:fit-content;background:#0d0c0a}
+#lightbox button {position:absolute;right:12px;top:12px;background:#171512;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+#lightbox img {display:block;max-width:90vw;max-height:83dvh}
+#lightbox .credit {padding:8px}
+@media(min-width:1600px) {
+  body {font-size:16px}
+  .row {padding-block:20px}
+  .row strong,h2 {font-size:19px}
+  .row .en {font-size:18px}
+  .base,#more summary,.method,.switches label {min-height:42px}
+  .base,.method,.preview,.switches label {font-size:15px}
+  .traits {font-size:14px}
+  .ingredient-list li {padding-block:11px}
 }
-@media (max-width: 760px) {
-  .shell { display: block; }
-  .mobile-bar { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; background: #12110f; border-bottom: 1px solid var(--line); padding: 10px 16px; }
-  .mobile-bar .brand { font-size: 14px; }
-  .mobile-bar .brand-mark { width: 32px; height: 32px; border-radius: 7px; }
-  .mobile-bar button, .drawer-close { border: 1px solid var(--line); border-radius: 7px; background: #1d1915; padding: 5px 10px; font-size: 13px; }
-  .sidebar { position: fixed; left: 0; top: 0; z-index: 5; width: min(86vw, 340px); transform: translateX(-100%); visibility: hidden; transition: transform .2s ease; }
-  .drawer-open .sidebar { transform: none; visibility: visible; }
-  .drawer-close { display: inline-block; margin-left: auto; }
-  .side-title-row { display: flex; align-items: center; gap: 8px; }
-  .drawer-open .drawer-shade { display: block; position: fixed; inset: 0; z-index: 4; width: 100%; border: 0; background: #000b; }
-  .drawer-open { overflow: hidden; }
-  .main { padding: 20px 15px 52px; }
-  .recipe, .category { scroll-margin-top: 76px; }
+@media(max-width:1200px) {
+  :root {--list:37vw;--rail:202px;--inset:16px}
+  .brand {font-size:17px;gap:7px}
+  .tools {gap:12px}
+  search {width:51vw}
+  .row {padding-block:13px}
 }
-@media (max-width: 460px) {
-  .hero { display: block; }
-  .hero-copy { padding: 23px; }
-  .hero-plate { display: none; }
-  .recipe-spec { grid-template-columns: 1fr; }
+@media(max-width:1050px) {
+  :root {--list:42vw;--rail:0px}
+  .bar {grid-template-columns:190px minmax(0,1fr) auto}
+  search {width:auto;grid-column:2}
+  #rail,#help span {display:none}
+  main {grid-template-columns:var(--list) minmax(0,1fr)}
+  #open-filters {display:flex;align-items:center;gap:6px;white-space:nowrap}
+  #filter-dialog {width:min(375px,96vw);height:min(810px,94dvh)}
+  #filter-close {display:grid;margin-left:0}
+  #apply {display:block;margin:10px 16px}
+  .row {grid-template-columns:1fr;gap:3px}
+  .traits {max-width:none;text-align:left;flex-wrap:wrap}
+  .row-name {gap:0 6px}
+  .search kbd {display:none}
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+@media(max-width:740px) {
+  :root {--bar:120px;--pad:18px}
+  body {font-size:15px}
+  .bar {grid-template-columns:1fr auto;grid-template-rows:56px 56px}
+  .brand {font-size:16px}
+  .brand svg {width:27px}
+  .tools {margin-right:10px;grid-column:2;gap:4px}
+  #pantry-open {border:0;padding:0 5px;font-size:13px;gap:4px}
+  #help {width:34px;justify-content:center}
+  search {grid-column:1/-1;grid-row:2;padding:0 14px;gap:8px}
+  .search {padding:0 10px;gap:7px}
+  .search svg {width:16px}
+  input,.pantry-search,select {font-size:16px}
+  .search input::placeholder {font-size:14px}
+  .order {min-height:44px}
+  .heading {min-height:55px}
+  main {display:block;position:relative}
+  #catalog,#library {height:100%;position:absolute;inset:0;border:none}
+  .reading #catalog,body:not(.reading) #library {visibility:hidden;pointer-events:none}
+  #back {display:flex;align-items:center;gap:6px;padding:0 var(--pad);font-size:14px;color:var(--gold)}
+  .heading button,.tools button,#open-filters,#back,.method,.base,#more summary,.switches label,.chip,.watch,.media-choice,.pantry-category,.pantry-switch,.pantry-option,.pantry-actions button,.source a,.media-links a {min-height:44px}
+  .source a,.media-links a {display:inline-flex;align-items:center}
+  .row {grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .traits {max-width:130px;text-align:right;flex-wrap:nowrap;font-size:12px}
+  .traits span+span {margin-left:6px;padding-left:6px}
+  .row strong {font-size:16px}
+  .row .en {font-size:15px}
+  .preview {font-size:13px}
+  .photo img {mask-image:linear-gradient(to right,transparent,#000 27% 73%,transparent)}
+  .recipe-header {min-height:144px;padding-block:18px}
+  .recipe-header h3 {font-size:25px}
+  .recipe-en {font-size:19px}
+  .recipe-meta {margin-top:10px;gap:6px;font-size:13px}
+  .recipe-meta span+span:before {margin-right:6px}
+  .versions button {flex:1}
+  .pantry-actions {gap:7px}
+  .pantry-body {padding-block:12px}
+  .pantry-list {max-height:34dvh}
 }
-
-.pantry-link { display: block; margin-top: 11px; color: var(--gold); font-size: 13px; font-weight: 650; }
-.pantry { margin-top: 24px; scroll-margin-top: 76px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-.pantry[open] { border-color: #674a30; }
-.pantry > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; padding: 16px clamp(15px, 3vw, 24px); cursor: pointer; list-style: none; }
-.pantry > summary::-webkit-details-marker { display: none; }
-.pantry > summary::after { content: ''; width: 8px; height: 8px; margin-left: auto; border-right: 1px solid var(--gold); border-bottom: 1px solid var(--gold); transform: translateY(-2px) rotate(45deg); }
-.pantry[open] > summary::after { transform: translateY(2px) rotate(225deg); }
-.pantry-title { color: var(--gold); font-weight: 700; }
-.pantry-state, .pantry-hint { color: var(--muted); font-size: 13px; }
-.pantry-body { padding: 0 clamp(15px, 3vw, 24px) 18px; }
-.pantry-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 18px; margin: 13px 0 11px; }
-.pantry-search { flex: 1 1 205px; min-width: 0; color: var(--ink); background: #080808; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 14px; }
-.pantry-switch, .pantry-option { display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 14px; }
-.pantry input[type="checkbox"] { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--gold); cursor: inherit; }
-.pantry-switch { min-height: 36px; }
-.pantry-switch:has(:disabled) { color: var(--muted); cursor: default; }
-.pantry-categories { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 11px; }
-.pantry-category { min-height: 32px; background: var(--raised); color: var(--muted); border: 1px solid var(--line); border-radius: 7px; padding: 3px 10px; font-size: 13px; }
-.pantry-category[aria-pressed="true"] { color: var(--gold); background: var(--gold-deep); border-color: #725338; }
-.pantry-category:hover { color: #ffe1b7; }
-.pantry-list { max-height: 330px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 10px; padding: 12px; scrollbar-width: thin; }
-.pantry-group + .pantry-group { margin-top: 17px; }
-.pantry-group h3 { margin-bottom: 7px; color: var(--muted); font-size: 13px; }
-.pantry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: 5px; }
-.pantry-option { min-height: 36px; padding: 5px 8px; line-height: 1.4; border: 1px solid transparent; border-radius: 7px; background: var(--raised); overflow-wrap: anywhere; }
-.pantry-option:hover { border-color: #725338; }
-.pantry-option:has(:checked) { color: #ffe1b7; background: var(--gold-deep); border-color: #725338; }
-.pantry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 11px; }
-.pantry-actions button { min-height: 34px; }
-.pantry-actions button:disabled { opacity: .52; cursor: default; }
-.pantry-clear { border: 0; color: var(--muted); background: transparent; padding: 4px 8px; font-size: 13px; }
-.pantry-clear:not(:disabled):hover { color: var(--gold); }
-@media (max-width: 460px) {
-  .pantry-controls { column-gap: 10px; }
-  .pantry-search { flex-basis: 100%; }
-  .pantry-option { min-height: 40px; }
-  .pantry-list { max-height: 270px; }
+@media(max-width:380px) {
+  .brand {padding-left:10px;font-size:15px}
+  .brand svg {width:23px}
+  .tools {margin-right:4px}
+  #pantry-open svg {display:none}
+  .traits {max-width:92px}
+  .row-name .en {flex-basis:100%}
+  .versions {gap:0}
 }
-.gaopeng-note { margin-top: 8px; color: var(--muted); font-size: 14px; }
-.legacy-category { display: block; scroll-margin-top: 76px; }
+@media(min-height:701px) and (max-height:820px) and (min-width:1051px) {
+  :root {--bar:68px}
+  .heading {min-height:58px}
+  legend {padding:14px 0 8px}
+  .base,#more summary {min-height:34px}
+  fieldset {padding-bottom:12px}
+  .switches {padding-top:8px}
+  .row {padding-block:14px}
+}
+@media(max-height:700px) and (min-width:741px) {
+  :root {--bar:62px}
+  .heading {min-height:54px}
+  .base {min-height:32px}
+  legend {padding-top:12px}
+  .recipe-header {min-height:155px}
+}
 </style>
 </head>
 <body id="top">
+<a class="skip-link" href="#results">跳到酒款列表</a>
 <a class="skip-link" href="#library">跳到配方</a>
-<header class="mobile-bar"><a class="brand" href="#top"><span>鸡尾酒配方库</span></a><button type="button" id="menu-toggle" aria-controls="sidebar" aria-expanded="false">目录与搜索</button></header>
-<button type="button" class="drawer-shade" aria-label="关闭目录" tabindex="-1"></button>
-<div class="shell">
-  <aside class="sidebar" id="sidebar" aria-label="配方侧栏">
-    <div class="side-head">
-      <div class="side-title-row"><a class="brand" href="#top"><span>鸡尾酒配方库</span></a><button type="button" class="drawer-close" aria-label="关闭目录">关闭</button></div>
-      <label class="search"><span aria-hidden="true">⌕</span><input id="cocktail-search" type="search" placeholder="搜酒名、别名或原料" aria-label="搜酒名、别名或原料" autocomplete="off"></label>
-      <div class="filters">
-        <select id="base-filter" aria-label="按基酒筛选"><option value="">全部基酒</option><option>金酒</option><option>朗姆酒</option><option>威士忌</option><option>伏特加</option><option>白兰地</option><option>龙舌兰</option><option>梅斯卡尔</option><option>卡莎萨</option><option>皮斯科</option><option>格拉帕</option><option>葡萄酒与起泡酒</option><option>开胃酒与利口酒</option><option>白酒</option><option>黄酒</option><option>啤酒</option><option>其他烈酒</option><option>无酒精</option></select>
-        <select id="method-filter" aria-label="按手法筛选"><option value="">全部手法</option><option>直调</option><option>摇和</option><option>搅拌</option><option>捣压</option><option>浮层</option><option>沉底</option><option>搅打</option><option>旋搅</option></select>
+<header class="bar">
+  <h1><a href="#top" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 9h34L20 26 3 9ZM20 26v10m-8 0h16M9 15h22M31 2 19 16"/><circle cx="24" cy="11" r="3" fill="currentColor"/></svg>鸡尾酒配方库</a></h1>
+  <search>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input type="search" id="cocktail-search" name="q" placeholder="搜索酒名、别名、原料、基酒或手法…" aria-label="搜索酒名、别名、原料、基酒或手法" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" enterkeyhint="search"><kbd>/</kbd></label>
+    <button id="open-filters" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 17h10m4 0h4M9 3v6m6 5v6"/></svg>筛选</button>
+  </search>
+  <div class="tools">
+    <button id="pantry-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h5v5l2 3v11H3V10l2-3V2Zm-2 11h9m4-7h5l-1 8h-4l-1-8h1Zm2 8v7m-3 0h6"/></svg>我的原料<span id="stock-count" hidden></span></button>
+    <button id="help" aria-label="使用说明" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0ZM9 9a3 3 0 1 1 4 2.8q-1 .5-1 2.2m0 3v.2"/></svg><span>使用说明</span></button>
+  </div>
+</header>
+<main>
+  <aside aria-label="筛选酒款" id="rail">
+    <div id="filters">
+      <header class="heading"><h2 id="filters-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 17h10m4 0h4M9 3v6m6 5v6"/></svg>筛选</h2><button id="reset-filters">重置</button><button data-close id="filter-close" aria-label="关闭筛选"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
+      <div class="filter-body">
+        <fieldset id="base-filter"><legend>基酒</legend>
+          <div id="popular"></div>
+          <details id="more"><summary>更多基酒</summary><div id="others"></div></details>
+        </fieldset>
+        <fieldset id="method-filter"><legend>调制手法</legend><div id="methods"></div></fieldset>
+        <div class="switches">
+          <label><input type="checkbox" id="dual">仅看双版本</label>
+          <label><input type="checkbox" id="stock-filter">仅看原料齐全</label>
+        </div>
       </div>
-      <a href="#my-ingredients" class="pantry-link" hidden>按原料大类筛选</a>
-      <div class="filter-tail"><span id="result-count" aria-live="polite">全部 271 款</span><button type="button" id="reset-filters" hidden>清除筛选</button></div>
+      <button id="apply" data-close class="primary"></button>
     </div>
-    <nav class="side-scroll" aria-label="鸡尾酒目录"><details class="nav-group" open><summary>酒款目录 <span class="nav-count">271</span></summary><ul class="nav-list"><li><a href="#gp-100-years-old-cigar">百年雪茄<small lang="en">100 Years Old Cigar</small></a></li><li><a href="#gp-20th-century">二十世纪快车<small lang="en">20th Century</small></a></li><li><a href="#gp-21st-century">21 世纪<small lang="en">21st Century</small></a></li><li><a href="#gp-a1">A1</a></li><li><a href="#gp-abbey">修道院<small lang="en">Abbey</small></a></li><li><a href="#gp-absinthe-cocktail">苦艾鸡尾酒<small lang="en">Absinthe Cocktail</small></a></li><li><a href="#gp-absinthe-mojito">苦艾莫吉托<small lang="en">Absinthe Mojito</small></a></li><li><a href="#gp-adonis">美少年<small lang="en">Adonis</small></a></li><li><a href="#gp-affinity">亲密关系<small lang="en">Affinity</small></a></li><li><a href="#gp-air-mail">航空信<small lang="en">Air Mail</small></a></li><li><a href="#gp-alberto-martini">阿尔贝托马天尼<small lang="en">Alberto Martini</small></a></li><li><a href="#iba-alexander">亚历山大<small lang="en">Alexander</small></a></li><li><a href="#gp-algonquin-cocktail">阿尔冈昆<small lang="en">Algonquin Cocktail</small></a></li><li><a href="#iba-americano">美国人<small lang="en">Americano</small></a></li><li><a href="#iba-angel-face">天使之脸<small lang="en">Angel Face</small></a></li><li><a href="#gp-armagnac-soda">雅文邑苏打<small lang="en">Armagnac Soda</small></a></li><li><a href="#gp-aromatic-fizz">酱香菲士<small lang="en">Aromatic Fizz</small></a></li><li><a href="#gp-aromatic-martini">浓香马天尼<small lang="en">Aromatic Martini</small></a></li><li><a href="#gp-aromatic-old-fashioned">酱香古典<small lang="en">Aromatic Old Fashioned</small></a></li><li><a href="#gp-aromatic-passion-fruit">浓香百香<small lang="en">Aromatic Passion Fruit</small></a></li><li><a href="#gp-aromatic-pineapple">酱香菠萝<small lang="en">Aromatic Pineapple</small></a></li><li><a href="#gp-aromatic-sour">酱香酸<small lang="en">Aromatic Sour</small></a></li><li><a href="#gp-aromatic-watermelon">浓香西瓜鸡尾酒<small lang="en">Aromatic Watermelon</small></a></li><li><a href="#gp-around-the-world">环游世界<small lang="en">Around the World</small></a></li><li><a href="#gp-autumns-advent">立秋<small lang="en">Autumn’s Advent</small></a></li><li><a href="#iba-aviation">飞行<small lang="en">Aviation</small></a></li><li><a href="#gp-b-and-b">B&amp;B</a></li><li><a href="#gp-balalaika">巴拉莱卡<small lang="en">Balalaika</small></a></li><li><a href="#gp-bamboo">竹子<small lang="en">Bamboo</small></a></li><li><a href="#gp-bannockburn">班诺克本<small lang="en">Bannockburn</small></a></li><li><a href="#gp-bartender">调酒师<small lang="en">Bartender</small></a></li><li><a href="#gp-bay-breeze">海湾微风<small lang="en">Bay Breeze</small></a></li><li><a href="#iba-bees-knees">蜜蜂之膝<small lang="en">Bee’s Knees</small></a></li><li><a href="#iba-bellini">贝里尼<small lang="en">Bellini</small></a></li><li><a href="#iba-between-the-sheets">床笫之间<small lang="en">Between the Sheets</small></a></li><li><a href="#gp-bijou">宝石<small lang="en">Bijou</small></a></li><li><a href="#iba-black-russian">黑俄罗斯<small lang="en">Black Russian</small></a></li><li><a href="#gp-black-velvet">黑丝绒<small lang="en">Black Velvet</small></a></li><li><a href="#gp-blood-and-sand">血与沙<small lang="en">Blood and Sand</small></a></li><li><a href="#iba-bloody-mary">血腥玛丽<small lang="en">Bloody Mary</small></a></li><li><a href="#gp-blue-moon">蓝月亮<small lang="en">Blue Moon</small></a></li><li><a href="#gp-bobby-burns">鲍比·伯恩斯<small lang="en">Bobby Burns</small></a></li><li><a href="#iba-boulevardier">花花公子<small lang="en">Boulevardier</small></a></li><li><a href="#iba-bramble">荆棘<small lang="en">Bramble</small></a></li><li><a href="#iba-brandy-crusta">白兰地糖边<small lang="en">Brandy Crusta</small></a></li><li><a href="#gp-brandy-sour">白兰地酸<small lang="en">Brandy Sour</small></a></li><li><a href="#gp-breakfast-martini">早餐马天尼<small lang="en">Breakfast Martini</small></a></li><li><a href="#gp-broadway-thirst">百老汇醉鬼<small lang="en">Broadway Thirst</small></a></li><li><a href="#gp-brooklyn">布鲁克林<small lang="en">Brooklyn</small></a></li><li><a href="#gp-brown-derby">布朗·德比<small lang="en">Brown Derby</small></a></li><li><a href="#gp-bull-shot">公牛子弹<small lang="en">Bull Shot</small></a></li><li><a href="#iba-caipirinha">卡皮利亚<small lang="en">Caipirinha</small></a></li><li><a href="#gp-campari-shake">冰摇金巴利<small lang="en">Campari Shake</small></a></li><li><a href="#iba-canchanchara">坎昌查拉<small lang="en">Canchanchara</small></a></li><li><a href="#iba-cardinale">红衣主教<small lang="en">Cardinale</small></a></li><li><a href="#gp-carib">加勒比<small lang="en">Carib</small></a></li><li><a href="#gp-carrol">卡罗尔<small lang="en">Carrol</small></a></li><li><a href="#gp-caruso">卡鲁索<small lang="en">Caruso</small></a></li><li><a href="#iba-casino">赌场<small lang="en">Casino</small></a></li><li><a href="#iba-champagne-cocktail">香槟鸡尾酒<small lang="en">Champagne Cocktail</small></a></li><li><a href="#gp-champagne-julep">香槟朱丽普<small lang="en">Champagne Julep</small></a></li><li><a href="#gp-champagne-negroni">香槟尼克罗尼<small lang="en">Champagne Negroni</small></a></li><li><a href="#gp-champs-elysees">香榭丽舍<small lang="en">Champs Élysées</small></a></li><li><a href="#gp-charlie-chaplin">查理·卓别林<small lang="en">Charlie Chaplin</small></a></li><li><a href="#iba-chartreuse-swizzle">夏特勒兹旋搅<small lang="en">Chartreuse Swizzle</small></a></li><li><a href="#gp-cherry-blossom">樱花<small lang="en">Cherry Blossom</small></a></li><li><a href="#gp-china-blue">瓷器蓝<small lang="en">China Blue</small></a></li><li><a href="#gp-chrysanthemum">秋菊<small lang="en">Chrysanthemum</small></a></li><li><a href="#gp-churchill">丘吉尔<small lang="en">Churchill</small></a></li><li><a href="#gp-classic">经典<small lang="en">Classic</small></a></li><li><a href="#iba-clover-club">三叶草俱乐部<small lang="en">Clover Club</small></a></li><li><a href="#gp-coral">珊瑚<small lang="en">Coral</small></a></li><li><a href="#iba-corpse-reviver-2">亡者复苏 2 号<small lang="en">Corpse Reviver #2</small></a></li><li><a href="#gp-corpse-reviver-no-1">复活者 1 号<small lang="en">Corpse Reviver No. 1</small></a></li><li><a href="#iba-cosmopolitan">大都会<small lang="en">Cosmopolitan</small></a></li><li><a href="#iba-cuba-libre">自由古巴<small lang="en">Cuba Libre</small></a></li><li><a href="#gp-czarina">沙后<small lang="en">Czarina</small></a></li><li><a href="#iba-daiquiri">得其利<small lang="en">Daiquiri</small></a></li><li><a href="#iba-dark-n-stormy">黑暗风暴<small lang="en">Dark ‘N’ Stormy</small></a></li><li><a href="#gp-death-in-the-afternoon">午后之死<small lang="en">Death in the Afternoon</small></a></li><li><a href="#gp-delicate-tomato">清香番茄<small lang="en">Delicate Tomato</small></a></li><li><a href="#gp-dirty-martini">脏马天尼<small lang="en">Dirty Martini</small></a></li><li><a href="#gp-dogs-nose">狗鼻子<small lang="en">Dog’s Nose</small></a></li><li><a href="#iba-dons-special-daiquiri">唐恩特调得其利<small lang="en">Don’s Special Daiquiri</small></a></li><li><a href="#iba-dry-martini">干马天尼<small lang="en">Dry Martini</small></a></li><li><a href="#gp-earthquake">地震<small lang="en">Earthquake</small></a></li><li><a href="#gp-east-india">东印度<small lang="en">East India</small></a></li><li><a href="#gp-eggnog">蛋酒<small lang="en">Eggnog</small></a></li><li><a href="#gp-el-diablo">大魔鬼<small lang="en">El Diablo</small></a></li><li><a href="#gp-el-presidente">大总统<small lang="en">El Presidente</small></a></li><li><a href="#iba-espresso-martini">浓缩咖啡马天尼<small lang="en">Espresso Martini</small></a></li><li><a href="#gp-fallen-angel">堕落天使<small lang="en">Fallen Angel</small></a></li><li><a href="#gp-fancy-free">无拘无束<small lang="en">Fancy Free</small></a></li><li><a href="#gp-feng-lady">凤香佳人<small lang="en">Feng Lady</small></a></li><li><a href="#iba-fernandito">费尔南迪托<small lang="en">Fernandito</small></a></li><li><a href="#gp-ford">福德<small lang="en">Ford</small></a></li><li><a href="#gp-francis-albert">弗朗西斯·阿尔伯特<small lang="en">Francis Albert</small></a></li><li><a href="#iba-french-75">法兰西 75<small lang="en">French 75</small></a></li><li><a href="#gp-french-95">法兰西 95<small lang="en">French 95</small></a></li><li><a href="#gp-french-cactus">法国仙人掌<small lang="en">French Cactus</small></a></li><li><a href="#iba-french-connection">法兰西集团<small lang="en">French Connection</small></a></li><li><a href="#iba-french-martini">法式马天尼<small lang="en">French Martini</small></a></li><li><a href="#gp-freshness-lemon">清香柠檬<small lang="en">Freshness Lemon</small></a></li><li><a href="#iba-garibaldi">加里波第<small lang="en">Garibaldi</small></a></li><li><a href="#gp-gibson">吉布森<small lang="en">Gibson</small></a></li><li><a href="#gp-gimlet">吉姆雷特<small lang="en">Gimlet</small></a></li><li><a href="#gp-gin-and-it">金与意<small lang="en">Gin &amp; IT</small></a></li><li><a href="#gp-gin-and-tonic">金汤力<small lang="en">Gin &amp; Tonic</small></a></li><li><a href="#iba-gin-basil-smash">金酒罗勒碎打<small lang="en">Gin Basil Smash</small></a></li><li><a href="#gp-gin-buck">金霸克<small lang="en">Gin Buck</small></a></li><li><a href="#iba-gin-fizz">金菲士<small lang="en">Gin Fizz</small></a></li><li><a href="#gp-gin-gin-mule">金酒骡子<small lang="en">Gin Gin Mule</small></a></li><li><a href="#gp-gin-rickey">金利克<small lang="en">Gin Rickey</small></a></li><li><a href="#gp-godfather">教父<small lang="en">Godfather</small></a></li><li><a href="#gp-godmother">教母<small lang="en">Godmother</small></a></li><li><a href="#gp-gold-rush">淘金热<small lang="en">Gold Rush</small></a></li><li><a href="#gp-golden-cadillac">金色凯迪拉克<small lang="en">Golden Cadillac</small></a></li><li><a href="#gp-golden-dream">金色梦想<small lang="en">Golden Dream</small></a></li><li><a href="#iba-grand-margarita">格兰玛格丽特<small lang="en">Grand Margarita</small></a></li><li><a href="#iba-grasshopper">蚱蜢<small lang="en">Grasshopper</small></a></li><li><a href="#gp-green-alaska">绿色阿拉斯加<small lang="en">Green Alaska</small></a></li><li><a href="#gp-grog">格罗格<small lang="en">Grog</small></a></li><li><a href="#gp-gypsy">吉普赛<small lang="en">Gypsy</small></a></li><li><a href="#gp-hair-of-the-dog">狗毛<small lang="en">Hair of the Dog</small></a></li><li><a href="#iba-hanky-panky">汉基潘基<small lang="en">Hanky Panky</small></a></li><li><a href="#gp-harlem-no-2">哈林区 2 号<small lang="en">Harlem No. 2</small></a></li><li><a href="#gp-harvard-cooler">哈佛酷乐<small lang="en">Harvard Cooler</small></a></li><li><a href="#gp-harvey-wallbanger">哈维撞墙<small lang="en">Harvey Wallbanger</small></a></li><li><a href="#gp-haystack">干草堆<small lang="en">Haystack</small></a></li><li><a href="#iba-hemingway-special">海明威得其利<small lang="en">Hemingway Special</small></a></li><li><a href="#gp-honeymoon">蜜月<small lang="en">Honeymoon</small></a></li><li><a href="#iba-horses-neck">马颈<small lang="en">Horse’s Neck</small></a></li><li><a href="#gp-hot-toddy">热托地<small lang="en">Hot Toddy</small></a></li><li><a href="#gp-hunter">猎人<small lang="en">Hunter</small></a></li><li><a href="#iba-iba-tiki">IBA 提基<small lang="en">IBA Tiki</small></a></li><li><a href="#gp-ice-breaker">破冰船<small lang="en">Ice Breaker</small></a></li><li><a href="#gp-ideal">理想<small lang="en">Ideal</small></a></li><li><a href="#iba-illegal">非法<small lang="en">Illegal</small></a></li><li><a href="#iba-irish-coffee">爱尔兰咖啡<small lang="en">Irish Coffee</small></a></li><li><a href="#gp-jack-rose">杰克玫瑰<small lang="en">Jack Rose</small></a></li><li><a href="#gp-japanese">日本<small lang="en">Japanese</small></a></li><li><a href="#gp-jasmine">茉莉<small lang="en">Jasmine</small></a></li><li><a href="#gp-jfk">约翰·肯尼迪<small lang="en">JFK</small></a></li><li><a href="#iba-john-collins">约翰柯林斯<small lang="en">John Collins</small></a></li><li><a href="#iba-jungle-bird">丛林鸟<small lang="en">Jungle Bird</small></a></li><li><a href="#gp-kamikaze">神风<small lang="en">Kamikaze</small></a></li><li><a href="#gp-kings-valley">国王谷<small lang="en">King’s Valley</small></a></li><li><a href="#iba-kir">基尔<small lang="en">Kir</small></a></li><li><a href="#iba-last-word">临别一语<small lang="en">Last Word</small></a></li><li><a href="#iba-lemon-drop-martini">柠檬滴马天尼<small lang="en">Lemon Drop Martini</small></a></li><li><a href="#gp-light-aroma-negroni">清香尼克罗尼<small lang="en">Light Aroma Negroni</small></a></li><li><a href="#gp-little-princess">小公主<small lang="en">Little Princess</small></a></li><li><a href="#iba-long-island-iced-tea">长岛冰茶<small lang="en">Long Island Iced Tea</small></a></li><li><a href="#gp-lychee-aromatic">浓香荔枝<small lang="en">Lychee Aromatic</small></a></li><li><a href="#gp-lychee-martini">荔枝马天尼<small lang="en">Lychee Martini</small></a></li><li><a href="#gp-m-30-rain">M-30 雨<small lang="en">M-30 Rain</small></a></li><li><a href="#iba-mai-tai">迈泰<small lang="en">Mai-Tai</small></a></li><li><a href="#iba-manhattan">曼哈顿<small lang="en">Manhattan</small></a></li><li><a href="#iba-margarita">玛格丽特<small lang="en">Margarita</small></a></li><li><a href="#iba-martinez">马丁内斯<small lang="en">Martinez</small></a></li><li><a href="#iba-mary-pickford">玛丽·毕克馥<small lang="en">Mary Pickford</small></a></li><li><a href="#gp-matador">斗牛士<small lang="en">Matador</small></a></li><li><a href="#gp-miami">迈阿密<small lang="en">Miami</small></a></li><li><a href="#gp-millionaire-no-1">百万富翁 1 号<small lang="en">Millionaire No. 1</small></a></li><li><a href="#iba-mimosa">含羞草<small lang="en">Mimosa</small></a></li><li><a href="#iba-mint-julep">薄荷朱丽普<small lang="en">Mint Julep</small></a></li><li><a href="#iba-missionarys-downfall">传教士的堕落<small lang="en">Missionary’s Downfall</small></a></li><li><a href="#gp-mockingbird">反舌鸟<small lang="en">Mockingbird</small></a></li><li><a href="#iba-mojito">莫吉托<small lang="en">Mojito</small></a></li><li><a href="#iba-monkey-gland">猴腺<small lang="en">Monkey Gland</small></a></li><li><a href="#gp-monte-carlo">蒙特·卡洛<small lang="en">Monte Carlo</small></a></li><li><a href="#gp-moon-river">月河<small lang="en">Moon River</small></a></li><li><a href="#iba-moscow-mule">莫斯科骡子<small lang="en">Moscow Mule</small></a></li><li><a href="#gp-moutai-godfather">茅台教父<small lang="en">Moutai Godfather</small></a></li><li><a href="#iba-naked-and-famous">一脱成名<small lang="en">Naked and Famous</small></a></li><li><a href="#gp-naked-lady">裸女<small lang="en">Naked Lady</small></a></li><li><a href="#iba-negroni">尼格罗尼<small lang="en">Negroni</small></a></li><li><a href="#gp-negroni-highball">尼克罗尼高球<small lang="en">Negroni Highball</small></a></li><li><a href="#gp-negroni-punch">尼克罗尼潘趣<small lang="en">Negroni Punch</small></a></li><li><a href="#gp-negroni-sour">尼克罗尼酸<small lang="en">Negroni Sour</small></a></li><li><a href="#gp-nevada">内华达<small lang="en">Nevada</small></a></li><li><a href="#iba-new-york-sour">纽约酸<small lang="en">New York Sour</small></a></li><li><a href="#iba-old-cuban">老古巴<small lang="en">Old Cuban</small></a></li><li><a href="#iba-old-fashioned">古典鸡尾酒<small lang="en">Old Fashioned</small></a></li><li><a href="#gp-old-pal">老朋友<small lang="en">Old Pal</small></a></li><li><a href="#gp-olympic">奥林匹克<small lang="en">Olympic</small></a></li><li><a href="#gp-opera">歌剧<small lang="en">Opera</small></a></li><li><a href="#gp-orange-blossom">橙花<small lang="en">Orange Blossom</small></a></li><li><a href="#gp-oriental">东方<small lang="en">Oriental</small></a></li><li><a href="#iba-paloma">帕罗玛<small lang="en">Paloma</small></a></li><li><a href="#iba-paper-plane">纸飞机<small lang="en">Paper Plane</small></a></li><li><a href="#iba-paradise">伊甸园<small lang="en">Paradise</small></a></li><li><a href="#gp-parisian">巴黎人<small lang="en">Parisian</small></a></li><li><a href="#gp-pegu-club">勃固俱乐部<small lang="en">Pegu Club</small></a></li><li><a href="#iba-penicillin">盘尼西林<small lang="en">Penicillin</small></a></li><li><a href="#gp-perfect-manhattan">完美曼哈顿<small lang="en">Perfect Manhattan</small></a></li><li><a href="#gp-physician-heal-thyself">医师，治愈你自己<small lang="en">Physician, Heal Thyself</small></a></li><li><a href="#iba-pina-colada">椰林飘香<small lang="en">Pina Colada</small></a></li><li><a href="#gp-ping-pong">乒乓<small lang="en">Ping Pong</small></a></li><li><a href="#iba-pisco-punch">皮斯科潘趣<small lang="en">Pisco Punch</small></a></li><li><a href="#iba-pisco-sour">皮斯科酸<small lang="en">Pisco Sour</small></a></li><li><a href="#iba-planters-punch">种植园潘趣<small lang="en">Planters Punch</small></a></li><li><a href="#gp-polar-shortcut">北极捷径<small lang="en">Polar Shortcut</small></a></li><li><a href="#iba-porn-star-martini">艳星马天尼<small lang="en">Porn Star Martini</small></a></li><li><a href="#iba-porto-flip">波特菲利普<small lang="en">Porto Flip</small></a></li><li><a href="#gp-quarter-deck">高级船员<small lang="en">Quarter Deck</small></a></li><li><a href="#iba-rabo-de-galo">公鸡尾<small lang="en">Rabo de Galo</small></a></li><li><a href="#iba-ramos-fizz">拉莫斯金菲士<small lang="en">Ramos Fizz</small></a></li><li><a href="#gp-red-eye">红眼睛<small lang="en">Red Eye</small></a></li><li><a href="#iba-remember-the-maine">铭记缅因号<small lang="en">Remember the Maine</small></a></li><li><a href="#gp-rob-roy">罗伯·罗伊<small lang="en">Rob Roy</small></a></li><li><a href="#iba-russian-spring-punch">俄罗斯春日潘趣<small lang="en">Russian Spring Punch</small></a></li><li><a href="#iba-rusty-nail">生锈钉<small lang="en">Rusty Nail</small></a></li><li><a href="#gp-salome">莎乐美<small lang="en">Salome</small></a></li><li><a href="#gp-salty-dog">咸狗<small lang="en">Salty Dog</small></a></li><li><a href="#iba-sazerac">萨泽拉克<small lang="en">Sazerac</small></a></li><li><a href="#gp-scarlett-ohara">郝思嘉<small lang="en">Scarlett O’Hara</small></a></li><li><a href="#gp-scorpion">蝎子<small lang="en">Scorpion</small></a></li><li><a href="#gp-screwdriver">螺丝刀<small lang="en">Screwdriver</small></a></li><li><a href="#iba-sea-breeze">海风<small lang="en">Sea Breeze</small></a></li><li><a href="#iba-sex-on-the-beach">激情海滩<small lang="en">Sex on the Beach</small></a></li><li><a href="#gp-shamrock">三叶草<small lang="en">Shamrock</small></a></li><li><a href="#gp-shanghai">上海<small lang="en">Shanghai</small></a></li><li><a href="#iba-sherry-cobbler">雪莉考伯勒<small lang="en">Sherry Cobbler</small></a></li><li><a href="#gp-shirley-temple">秀兰·邓波儿<small lang="en">Shirley Temple</small></a></li><li><a href="#iba-sidecar">边车<small lang="en">Sidecar</small></a></li><li><a href="#gp-silent-third">沉默的第三者<small lang="en">Silent Third</small></a></li><li><a href="#gp-silver-bullet">银色子弹<small lang="en">Silver Bullet</small></a></li><li><a href="#iba-singapore-sling">新加坡司令<small lang="en">Singapore Sling</small></a></li><li><a href="#gp-sledge-hammer">大锤<small lang="en">Sledge Hammer</small></a></li><li><a href="#gp-sloe-gin-fizz">黑刺李金菲士<small lang="en">Sloe Gin Fizz</small></a></li><li><a href="#gp-smoky-martini">烟熏马天尼<small lang="en">Smoky Martini</small></a></li><li><a href="#gp-snowball">雪球<small lang="en">Snowball</small></a></li><li><a href="#iba-south-side">南区<small lang="en">South Side</small></a></li><li><a href="#gp-southside-rickey">南区瑞克<small lang="en">Southside Rickey</small></a></li><li><a href="#iba-spicy-fifty">辛辣五十<small lang="en">Spicy Fifty</small></a></li><li><a href="#gp-spring-feeling">春日气息<small lang="en">Spring Feeling</small></a></li><li><a href="#iba-spritz">阿佩罗气泡酒<small lang="en">Spritz</small></a></li><li><a href="#gp-spumoni">斯普莫尼<small lang="en">Spumoni</small></a></li><li><a href="#iba-stinger">毒刺<small lang="en">Stinger</small></a></li><li><a href="#iba-suffering-bastard">受苦的混蛋<small lang="en">Suffering Bastard</small></a></li><li><a href="#gp-suze-tonic">苏兹汤力<small lang="en">Suze Tonic</small></a></li><li><a href="#gp-take-five">五拍<small lang="en">Take Five</small></a></li><li><a href="#iba-tequila-sunrise">龙舌兰日出<small lang="en">Tequila Sunrise</small></a></li><li><a href="#iba-three-dots-and-a-dash">三点一划<small lang="en">Three Dots and a Dash</small></a></li><li><a href="#gp-three-mile-limit">三英里极限<small lang="en">Three Mile Limit</small></a></li><li><a href="#iba-tipperary">蒂珀雷里<small lang="en">Tipperary</small></a></li><li><a href="#gp-tom-collins">汤姆柯林斯<small lang="en">Tom Collins</small></a></li><li><a href="#iba-tommys-margarita">汤米的玛格丽特<small lang="en">Tommy’s Margarita</small></a></li><li><a href="#iba-trinidad-sour">特立尼达酸<small lang="en">Trinidad Sour</small></a></li><li><a href="#iba-tuxedo">燕尾服<small lang="en">Tuxedo</small></a></li><li><a href="#gp-up-to-date">逢时<small lang="en">Up to Date</small></a></li><li><a href="#gp-valencia">瓦伦西亚<small lang="en">Valencia</small></a></li><li><a href="#iba-ve-n-to">风铎<small lang="en">Ve.N.To</small></a></li><li><a href="#iba-vesper">维斯帕<small lang="en">Vesper</small></a></li><li><a href="#iba-vieux-carre">老广场<small lang="en">Vieux Carré</small></a></li><li><a href="#gp-vodka-amaretto-sour">伏特加杏仁酸<small lang="en">Vodka Amaretto Sour</small></a></li><li><a href="#gp-vodka-martini">伏特加马天尼<small lang="en">Vodka Martini</small></a></li><li><a href="#iba-whiskey-sour">威士忌酸<small lang="en">Whiskey Sour</small></a></li><li><a href="#gp-whisky-float">威士忌悬浮<small lang="en">Whisky Float</small></a></li><li><a href="#gp-whisky-highball">威士忌高球<small lang="en">Whisky Highball</small></a></li><li><a href="#iba-white-lady">白色佳人<small lang="en">White Lady</small></a></li><li><a href="#gp-white-negroni">白色尼克罗尼<small lang="en">White Negroni</small></a></li><li><a href="#gp-white-spider">白蜘蛛<small lang="en">White Spider</small></a></li><li><a href="#gp-white-tonic">清香汤力<small lang="en">White Tonic</small></a></li><li><a href="#gp-widows-kiss">寡妇之吻<small lang="en">Widow’s Kiss</small></a></li><li><a href="#gp-xyz">XYZ</a></li><li><a href="#gp-yokohama">横滨<small lang="en">Yokohama</small></a></li><li><a href="#gp-yukiguni">雪国<small lang="en">Yukiguni</small></a></li><li><a href="#gp-zaza">萨萨<small lang="en">Zaza</small></a></li><li><a href="#iba-zombie">僵尸<small lang="en">Zombie</small></a></li></ul></details></nav>
-    <footer class="side-footer"><a href="https://iba-world.com/cocktails/" target="_blank" rel="noopener noreferrer">IBA 官方酒单</a><a href="#source-note">译名与视频说明</a></footer>
   </aside>
-  <main class="main" id="library">
-    <header class="hero">
-      <div class="hero-copy">
-        <h1>鸡尾酒配方库</h1>
-        <p>共 271 款酒谱。搜酒名或原料，也可以按已有原料快筛，边看视频边调。</p>
-        <nav class="quick" aria-label="常用配方"><a href="#iba-negroni">尼格罗尼</a> <a href="#iba-daiquiri">得其利</a> <a href="#iba-whiskey-sour">威士忌酸</a> <a href="#iba-margarita">玛格丽特</a></nav>
-      </div>
-      <figure class="hero-plate">
-        <a href="#iba-negroni"><img src="https://iba-world.com/wp-content/uploads/2024/07/iba-cocktail-the-unforgettables-negroni-6694911cc3b65.webp" alt="尼格罗尼成品图" decoding="async"></a>
-        <figcaption>Negroni <span>· IBA 成品图</span></figcaption>
-      </figure>
+  <section id="catalog" aria-labelledby="catalog-title">
+    <header class="heading"><h2 id="catalog-title">酒款目录</h2><span id="result-count" aria-live="polite" aria-atomic="true"></span>
+      <label class="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12M3 11h8m-8 5h5M17 9v11l-4-4m4 4 4-4"/></svg><select id="order" aria-label="酒款排序"><option value="default">经典优先</option><option value="az">英文 A–Z</option><option value="za">英文 Z–A</option></select></label>
     </header>
-    <details class="pantry" id="my-ingredients" hidden>
-      <summary><span class="pantry-title">我的原料</span><span class="pantry-state" id="pantry-state">勾选家里有的原料大类</span></summary>
-      <div class="pantry-body">
-        <p class="pantry-hint" id="pantry-hint">同类基酒合并，水果与对应果汁、果泥合并。默认有水和冰，可选原料和装饰不参与匹配。具体用料看酒谱。</p>
-        <div class="pantry-controls">
-          <input class="pantry-search" id="pantry-search" type="search" placeholder="搜原料，如朗姆酒、橙汁" aria-label="搜索可勾选的原料" autocomplete="off">
-          <label class="pantry-switch"><input type="checkbox" id="pantry-enabled" aria-describedby="pantry-hint" disabled>仅显示原料齐全</label>
-        </div>
-        <div class="pantry-categories" id="pantry-categories" role="group" aria-label="原料分类"></div>
-        <div class="pantry-list" id="pantry-list" role="region" aria-label="可勾选的原料" tabindex="0">
-          <p class="pantry-hint" id="pantry-empty" hidden>没有找到匹配的原料。试试其他关键词，或切回「全部」。</p>
-        </div>
-        <div class="pantry-actions">
-          <button class="reset-main" id="pantry-view" type="button" hidden>查看酒款</button>
-          <button class="pantry-clear" id="pantry-clear" type="button" disabled>清空已选</button>
-        </div>
-      </div>
-    </details>
-    <div class="empty" id="empty-results" hidden><p>找不到符合条件的配方。试试英文酒名、其他原料或更少的筛选条件。</p><button class="reset-main" type="button">清除筛选</button></div>
-    <span class="legacy-category" id="category-the-unforgettables" aria-hidden="true"></span><span class="legacy-category" id="category-the-contemporary" aria-hidden="true"></span><span class="legacy-category" id="category-the-new-era" aria-hidden="true"></span><section class="category" id="all-cocktails" aria-labelledby="all-cocktails-heading"><header class="section-head"><h2 id="all-cocktails-heading">全部酒款</h2></header>
+    <div id="chips"></div>
+    <nav id="results" aria-label="酒款列表" tabindex="-1"></nav>
+    <div id="empty-results" hidden><p>没有找到匹配的酒款，试试其他酒名或减少筛选条件。</p><button class="primary">清除筛选</button></div>
+  </section>
+  <section id="library" tabindex="-1" aria-label="配方详情">
+    <button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 3 12l7 7m-7-7h18"/></svg>返回酒款目录</button>
+    <div id="no-recipe" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20L12 15 2 4Zm10 11v6m-5 0h10M6 8h12"/></svg><p>选中酒款后，在这里查看配方</p></div>
+    <div id="all-cocktails">
 <article class="recipe" id="gp-100-years-old-cigar" tabindex="-1" data-recipe-key="gp-100-years-old-cigar" data-base="朗姆酒、威士忌" data-method="搅拌" data-keywords="威士忌 朗姆酒 苦味开胃酒／意式苦酒 苦精 茴香酒／苦艾酒 草本利口酒 朗姆酒 威士忌 搅拌 100 Years Old Cigar ">
       <header class="recipe-header"><div><h3>百年雪茄</h3><p class="recipe-en" lang="en">100 Years Old Cigar</p></div><div class="recipe-meta"><span>朗姆酒</span><span>威士忌</span><span>搅拌</span></div></header>
       <div class="recipe-spec">
@@ -3297,36 +3389,82 @@ svg { display: block; }
           <p class="credit"><a href="https://iba-world.com/iba-cocktail/zombie/" target="_blank" rel="noopener noreferrer">IBA 原始酒谱</a></p></section>
       </div>
       <div class="recipe-extras"><details class="accordion video-panel"><summary>视频示范</summary><div class="accordion-body"><div class="video-actions" role="group" aria-label="视频来源"><button class="media-choice" type="button" aria-pressed="false" data-provider="youtube" data-embed="https://www.youtube-nocookie.com/embed/ApUJ3ZYijJc?rel=0&amp;playsinline=1">YouTube · IBA 官网所附视频</button></div><div class="video-slot"></div><p class="video-hint"></p><p class="media-links"><a href="https://www.youtube.com/watch?v=ApUJ3ZYijJc" target="_blank" rel="noopener noreferrer">YouTube 原站</a></p></div></details><details class="accordion "><summary>查看成品图（IBA）</summary><div class="accordion-body"><div class="photo-body"><img src="https://iba-world.com/wp-content/uploads/2024/07/iba-cocktail-contemporary-classics-zombie-6695cdd6cef05.webp" loading="lazy" decoding="async" alt="僵尸成品图"></div></div></details></div>
-    </article></section>
-    <footer class="endnote" id="source-note"><details class="accordion "><summary>译名、计量与播放说明</summary><div class="accordion-body"><p>可在「视频示范」中切换来源。变体会在选项中注明，演示用量可能与 IBA 酒谱不同。</p><p>主标题优先采用大陆出版物、培训资料或中英酒单可查到的用名。部分酒款有几种并行译法，保留别名便于检索。资料有限的条目标为“中文参考名”，可用英文名核对。</p><p>酒谱在同一个目录检索。原料和用量来自 IBA 酒谱或调酒师高鹏的配方卡及视频简介，具体出处见各款。ml 为毫升，dash 为苦精瓶短甩一下，糖浆比例表示糖与水的配比。成品图和视频需要联网。<a href="https://www.bilibili.com/video/BV1Sb411u7UM/" target="_blank" rel="noopener noreferrer">摇和与搅拌入门（B 站）</a></p><p>在本地直接打开本 HTML 时，部分 YouTube 视频会返回错误 153。可用同目录的 <strong>Open-IBA-Cocktails.cmd</strong> 在本机浏览器预览，或使用视频区的原站链接。</p></div></details></footer>
-  </main>
-</div>
+    </article>
+    </div>
+  </section>
+</main>
+<template id="bar-tools">
+  <svg class="bar-tools" aria-hidden="true" viewBox="0 0 220 160">
+    <g stroke-width="1" opacity=".42"><circle cx="111" cy="80" r="71"/><circle cx="111" cy="80" r="67" stroke-dasharray="1 4"/>
+      <path d="M18 132h184M39 137h142M169 24v18m-9-9h18M43 62v12m-6-6h12m139 2v8m-4-4h8"/>
+    </g>
+    <g transform="rotate(-12 90 80)"><path d="M58 55h60l-9 75H67zM58 55v-6q2-10 17-17h26q15 7 17 17v6M75 32V18h26v14M59 49h58M60 61h56M67 124h42"/>
+      <path stroke-width="1" d="M79 22v6m4-6v6m-7 9-7 8m12-8-5 8m-11 21 6 53m-2-53 6 53m-2-53 6 53m32-53-5 53"/>
+    </g>
+    <path d="M104 64h85l-39 37q-4 5-7 0zM146 104v19q0 6-19 8h39q-18-2-18-8v-19M114 73h65M139 82l40-36"/>
+    <ellipse transform="rotate(-38 157 66)" cx="157" cy="66" rx="8" ry="5" fill="#29231c"/>
+    <path stroke-width="1" d="M124 77l18 17m-12-17 12 11m-5-11 6 6"/>
+  </svg>
+</template>
+<dialog id="filter-dialog" aria-labelledby="filters-title"></dialog>
+<dialog id="my-ingredients" class="pantry" aria-labelledby="stock-title">
+  <header class="heading"><h2 id="stock-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h5v5l2 3v11H3V10l2-3V2Zm-2 11h9m4-7h5l-1 8h-4l-1-8h1Zm2 8v7m-3 0h6"/></svg>我的原料</h2><button aria-label="关闭我的原料" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
+  <div class="pantry-body">
+        <p class="pantry-hint" id="pantry-hint">同类基酒合并，水果与对应果汁、果泥合并。默认有水和冰，可选原料和装饰不参与匹配。具体用料看酒谱。</p>
+        <div class="pantry-controls">
+          <input class="pantry-search" id="pantry-search" autofocus type="search" placeholder="搜原料，如朗姆酒、橙汁…" aria-label="搜索可勾选的原料" autocomplete="off">
+          <label class="pantry-switch"><input type="checkbox" id="pantry-enabled" aria-describedby="pantry-hint" disabled>仅显示原料齐全</label>
+        </div>
+        <div class="pantry-categories" id="pantry-categories" role="group" aria-label="原料分类"></div>
+        <div class="pantry-list" id="pantry-list" role="region" aria-label="可勾选的原料" tabindex="0">
+          <p class="pantry-hint" id="pantry-empty" hidden>没有找到匹配的原料。试试其他关键词，或切回「全部」。</p>
+        </div>
+        <div class="pantry-actions"><span id="pantry-state" role="status"></span>
+          <button class="primary" id="pantry-view" type="button" hidden>查看酒款</button>
+          <button class="pantry-clear" id="pantry-clear" type="button" disabled>清空已选</button>
+        </div>
+      </div>
+</dialog>
+<dialog id="source-note" aria-labelledby="help-title">
+  <header class="heading"><h2 id="help-title">使用说明</h2><button data-close aria-label="关闭说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
+  <div class="help-body"><p>按 <kbd>/</kbd> 开始搜索，方向键 ↑ ↓ 在结果中移动，回车查看配方。搜索时优先匹配酒名，再匹配别名和原料。</p>
+    <p>点击已选条件可以单独取消。「我的原料」保存在当前浏览器，重置筛选会保留勾选。</p>
+    <p>可在「视频示范」中切换来源。变体会在选项中注明，演示用量可能与 IBA 酒谱不同。</p><p>主标题优先采用大陆出版物、培训资料或中英酒单可查到的用名。部分酒款有几种并行译法，保留别名便于检索。资料有限的条目标为“中文参考名”，可用英文名核对。</p><p>酒谱在同一个目录检索。原料和用量来自 IBA 酒谱或调酒师高鹏的配方卡及视频简介，具体出处见各款。ml 为毫升，dash 为苦精瓶短甩一下，糖浆比例表示糖与水的配比。成品图和视频需要联网。<a href="https://www.bilibili.com/video/BV1Sb411u7UM/" target="_blank" rel="noopener noreferrer">摇和与搅拌入门（B 站）</a></p>
+    <p><a href="https://iba-world.com/cocktails/" target="_blank" rel="noopener noreferrer">IBA 官方酒单 ↗</a></p>
+  </div>
+</dialog>
+<dialog id="lightbox" aria-label="成品图"><button data-close aria-label="关闭成品图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button><div></div></dialog>
 <script type="application/json" id="pantry-data">{"items":[["金酒","金酒","基酒","伦敦干金酒 london dry gin 干金酒 dry gin 老汤姆金酒 old tom gin 金酒（未指定风格） 金酒（通用） gin 杜松子酒 琴酒 干金酒 添加利金酒 金酒"],["朗姆酒","朗姆酒","基酒","古巴白朗姆酒 white cuban ron 白朗姆酒 white rum 牙买加金朗姆酒 gold jamaican rum amber jamaican rum 深色朗姆酒 Goslings 朗姆酒 goslings rum 黑朗姆酒 Dark Rum Black Rum 陈年白朗姆酒 Havana Club Profundo 朗姆酒 ron profundo havana club Aged White Rum 烟熏朗姆酒 Havana Club Smoky 朗姆酒 ron smoky havana club Smoky Rum Smoked Rum 古巴朗姆酒 cuban rum 德梅拉拉朗姆酒 demerara rum 波多黎各金朗姆酒 gold puerto rican rum 混合陈年朗姆酒 blended aged rum 牙买加朗姆酒 jamaican rum 牙买加深色朗姆酒 jamaican dark rum 陈年朗姆酒 aged rum 马提尼克甘蔗汁朗姆酒 rhum martinique agricole 马提尼克糖蜜朗姆酒 martinique molasses rhum 黑糖蜜朗姆酒 blackstrap rum 古巴甘蔗蒸馏酒（Aguardiente） cuban aguardiente 朗姆酒（未指定风格） 朗姆酒（通用） rum 牙买加高酒精度白朗姆酒 jamaica overproof white rum 朗姆酒 深色朗姆酒 白朗姆酒 陈年朗姆酒"],["威士忌","威士忌","基酒","黑麦威士忌 rye whiskey 波本威士忌 bourbon whiskey 泥煤风味苏格兰威士忌 乐加维林 16 年苏格兰威士忌 lagavulin 16y 泥煤威士忌 泥煤苏威 泥煤单一麦芽 艾雷岛 peated Scotch whisky Islay 爱尔兰威士忌 irish whiskey 调和苏格兰威士忌 blended scotch whisky 苏格兰威士忌（未指定风格） scotch whisky 亚伯乐威士忌 威士忌 拉弗格烟熏威士忌 拉弗格苏格兰威士忌 波本威士忌 烟熏威士忌 爱尔兰威士忌 白州 10 年威士忌 绿方威士忌 苏格兰威士忌 调和苏格兰威士忌 黑麦威士忌"],["伏特加","伏特加","基酒","伏特加 vodka smirnoff vodka 香草风味伏特加 vanilla vodka vodka vanilla 柠檬风味伏特加 vodka citron 伏特加"],["白兰地","白兰地","基酒","干邑 cognac 白兰地（未指定风格） 白兰地（通用） brandy 卡尔瓦多斯苹果白兰地 calvados 卡尔瓦多斯苹果白兰地 干邑白兰地 白兰地 苹果白兰地 雅文邑白兰地"],["特基拉","特基拉","基酒","100% 龙舌兰特基拉 tequila 100% agave 100% agave tequila 纯龙舌兰 tequila blanco 100% agave 特基拉（未指定 100% 龙舌兰） 特基拉（通用） tequila 龙舌兰 tequila 特基拉"],["梅斯卡尔","梅斯卡尔","基酒","Espadín 梅斯卡尔 espadin mezcal 梅斯卡尔（未指定品种） mezcal"],["卡莎萨","卡莎萨","基酒","卡莎萨 cachaca"],["皮斯科","皮斯科","基酒","皮斯科 pisco"],["格拉帕","格拉帕","基酒","白格拉帕 white smooth grappa"],["其他烈酒","其他烈酒","基酒","moonshine 月光酒 月光酒"],["啤酒","啤酒","基酒","beer stout 黑啤 啤酒 奥古特啤酒 烈性黑啤酒"],["白酒","白酒","基酒","baijiu chinese spirits 汾酒 五粮液 茅台 西凤 五粮液 凤香型白酒 浓香型白酒 汾酒 汾酒青花 20 清香型白酒 酱香型白酒"],["黄酒","黄酒","基酒","huangjiu yellow rice wine 黄酒"],["青柠","青柠","水果与果汁","青柠汁 青柠／青柠汁 青柠（整果） lime cut into small wedges lime 青柠片 青柠檬 青柠汁 fresh lime juice freshly squeezed lime juice fresh squeezed lime juice lime juice fresh lime 青柠檬汁 酸橙汁 lime juice 甜青柠汁 青柠 青柠汁 鲜榨青柠汁"],["柠檬","柠檬","水果与果汁","柠檬汁 柠檬／柠檬汁 柠檬（整果） lemon wheel lemon 柠檬片 柠檬汁 fresh lemon juice freshly squeezed lemon juice fresh squeezed lemon juice lemon juice 黄柠檬汁 lemon juice 柠檬 柠檬汁 柠檬片 鲜柠檬汁 鲜榨柠檬汁"],["橙子","橙子","水果与果汁","橙子果肉／切片 橙子（整果） orange wheel orange 橙片 橙汁 fresh orange juice freshly squeezed orange juice 橘子 橙汁 鲜榨橙汁"],["菠萝","菠萝","水果与果汁","菠萝果肉／切片 菠萝（果肉） pineapple chunks pineapple 菠萝块 凤梨 菠萝汁 fresh pineapple juice pineapple juice 菠萝汁 鲜榨菠萝汁"],["西柚","西柚","水果与果汁","西柚汁 grapefruit juice 葡萄柚汁"],["蔓越莓","蔓越莓","水果与果汁","蔓越莓汁 cranberry juice 蔓越莓汁"],["百香果","百香果","水果与果汁","百香果果泥 passion fruit puree 百香果"],["桃子","桃子","水果与果汁","白桃果泥 white peach puree"],["番茄","番茄","水果与果汁","番茄汁 tomato juice 番茄汁 鲜榨番茄汁 鲜番茄汁"],["甘蔗汁","甘蔗汁","水果与果汁","甘蔗汁 sugar cane juice"],["梨","梨","水果与果汁","pear 梨"],["石榴","石榴","水果与果汁","pomegranate 鲜石榴粒"],["苹果","苹果","水果与果汁","apple 苹果"],["荔枝","荔枝","水果与果汁","lychee 鲜榨荔枝汁"],["西瓜","西瓜","水果与果汁","watermelon 鲜榨西瓜汁"],["橙味利口酒","橙味利口酒","酒类辅料","三秒橙酒（Triple Sec） 君度 cointreau triple sec 柑橘库拉索利口酒 curacao orange curacao 白兰地基底橙味利口酒 金万利 grand marnier Cognac-based Orange Liqueur 君度 君度橙酒 库拉索橙酒 白库拉索橙酒 红库拉索橙酒 蓝库拉索利口酒 金万利橙酒 金万利橙酒（Grand Marnier）"],["樱桃利口酒","樱桃利口酒","酒类辅料","马拉斯奇诺樱桃利口酒 马拉斯奇诺樱桃利口酒（Luxardo） maraschino luxardo maraschino 樱桃酒 luxardo 深色樱桃利口酒 Luxardo 樱桃白兰地利口酒 cherry brandy luxardo Sangue Morlacco 樱桃利口酒 cherry sangue morlacco Cherry Liqueur Cherry Brandy 樱桃利口酒 樱桃利口酒（Cherry Heering） 路萨朵樱桃利口酒 马拉斯奇诺樱桃利口酒"],["苦味开胃酒／意式苦酒","苦味开胃酒／意式苦酒","酒类辅料","红色苦味开胃酒 金巴利 bitter campari campari Bitter Red Aperitivo 轻苦橙味开胃酒 阿佩罗 aperol Orange Aperitivo 菲奈特 菲奈特苦味利口酒 菲奈特 fernet fernet branca 洋蓟苦味利口酒 契纳尔 cynar Artichoke Amaro 意式草本苦味利口酒（Amaro） 诺尼诺苦味酒 amaro nonino 杜本内红开胃酒 杜本内酒 皮康苦酒 苏兹利口酒 西娜尔（Cynar） 金巴利"],["甜味美思","甜味美思","酒类辅料","甜红味美思 sweet red vermouth sweet vermouth cinzano rosso 红味美思 甜红威末 甜威末 sweet vermouth rosso 甜味美思（官网未标颜色） 甜味美思（通用） 甜味美思（官网未标颜色） sweet vermouth 甜威末 sweet vermouth 卡帕诺甜味美思 甜味美思 雪莉味美思"],["干味美思","干味美思","酒类辅料","干味美思 dry vermouth 干威末 dry vermouth 干味美思"],["苦精","苦精","酒类辅料","芳香苦精 昂格斯特拉苦精 angostura bitters angostura 安高天娜 安格仕 angostura bitters 芳香苦精（未指定品牌） aromatic bitters aromatic bitters 新奥尔良风格芳香苦精 佩乔德苦精 peychaud's bitters 橙味苦精 orange bitters 巧克力苦精 昂格斯特拉苦精 橙味苦精 芳香苦精 芹菜苦精 苦精 葡萄柚苦精"],["起泡酒","起泡酒","酒类辅料","普罗塞克 prosecco 香槟 chilled champagne champagne champagne to serve on the side 起泡酒（未指定类型） 起泡酒（通用） sparkling wine 香槟"],["红葡萄酒","红葡萄酒","酒类辅料","设拉子红葡萄酒 shiraz syrah 西拉 马尔贝克红葡萄酒 malbec"],["白葡萄酒","白葡萄酒","酒类辅料","干白葡萄酒 dry white wine"],["白葡萄酒开胃酒","白葡萄酒开胃酒","酒类辅料","白葡萄酒基底开胃酒 Lillet Blanc（丽蕾白） lillet blanc White Wine Aperitif Cocchi Americano 丽蕾白开胃酒（Lillet Blanc）"],["雪莉酒","雪莉酒","酒类辅料","阿蒙蒂亚雪莉 amontillado sherry 帕洛科塔多雪莉 palo cortado PX 雪莉酒 干雪莉酒 菲诺雪莉酒"],["波特酒","波特酒","酒类辅料","茶色波特酒 red tawny port wine"],["咖啡利口酒","咖啡利口酒","酒类辅料","咖啡利口酒 coffee liqueur kahlua"],["草本利口酒","草本利口酒","酒类辅料","绿色草本利口酒 绿色查特酒 green chartreuse Green Herbal Liqueur 黄色草本利口酒 黄色查特酒 yellow chartreuse Yellow Herbal Liqueur 蜂蜜草本利口酒 本笃会利口酒（Bénédictine） dom benedictine benedictine Honey Herbal Liqueur 加利安奴利口酒 本笃会利口酒 查特酒 查特酒 VEP 绿色查特酒 莳萝利口酒（Kümmel）"],["茴香酒／苦艾酒","茴香酒／苦艾酒","酒类辅料","苦艾酒 absinthe 法式茴香开胃酒 保乐茴香酒（Pernod） pernod Anise Aperitif 保乐苦艾酒 苦艾酒 茴香利口酒"],["坚果利口酒","坚果利口酒","酒类辅料","杏仁风味利口酒（Amaretto） amaretto licor amaretto 榛子利口酒 Frangelico 榛子利口酒 licor frangelico Hazelnut Liqueur 杏仁利口酒 杏仁利口酒（Disaronno）"],["桃／杏利口酒","桃／杏利口酒","酒类辅料","杏子白兰地利口酒 apricot brandy 桃味利口酒（Peach Schnapps） peach schnapps 蜜桃白兰地利口酒 peach brandy 杏子利口酒 杏子白兰地利口酒"],["浆果利口酒","浆果利口酒","酒类辅料","黑加仑利口酒 creme de cassis 覆盆子利口酒 raspberry liqueur 黑莓利口酒（Crème de Mûre） creme de mure 黑刺李利口酒 黑刺李金酒 黑加仑利口酒"],["百香果利口酒","百香果利口酒","酒类辅料","百香果利口酒 passion fruit liqueur"],["薄荷利口酒","薄荷利口酒","酒类辅料","白色薄荷利口酒 white creme de menthe 绿色薄荷利口酒 creme de menthe (green) 白薄荷利口酒 绿色薄荷利口酒 薄荷利口酒"],["可可利口酒","可可利口酒","酒类辅料","棕色可可利口酒 creme de cacao (brown) 白色可可利口酒 creme de cacao (white) 可可利口酒 白可可利口酒"],["紫罗兰利口酒","紫罗兰利口酒","酒类辅料","紫罗兰利口酒 creme de violette 紫罗兰利口酒"],["多香果利口酒","多香果利口酒","酒类辅料","多香果利口酒 allspice saint elizabeth"],["弗勒纳姆","弗勒纳姆","酒类辅料","弗勒纳姆（Falernum） falernum"],["威士忌蜂蜜利口酒","威士忌蜂蜜利口酒","酒类辅料","苏格兰威士忌基底蜂蜜利口酒 杜林标 drambuie Scotch Honey Liqueur"],["其他果味利口酒","其他果味利口酒","酒类辅料","fruit liqueur dita southern comfort 荔枝利口酒 荔枝利口酒（Dita） 葡萄柚利口酒 金馥利口酒（Southern Comfort）"],["奶油利口酒","奶油利口酒","酒类辅料","cream liqueur advocaat 蛋黄利口酒 波士蛋黄利口酒（Advocaat）"],["预调尼克罗尼","预调尼克罗尼","酒类辅料","negroni prebatch 预调尼克罗尼"],["糖／基础糖浆","糖／基础糖浆","糖浆与汽水","基础糖浆 simple syrup sugar syrup 单糖浆 糖水 simple syrup sugar syrup 砂糖 white cane sugar superfine sugar sugar superfine sugar (or granulated) 白砂糖 细砂糖 granulated sugar 方糖 sugar cube 德梅拉拉糖浆 demerara sugar syrup 糖粉 powdered sugar 香草糖 vanilla sugar 方糖 白砂糖 糖浆"],["蜂蜜／蜂蜜糖浆","蜂蜜／蜂蜜糖浆","糖浆与汽水","蜂蜜糖浆 honey syrup monin honey syrup honey mix honey mix (replace water with chamomile) 生蜂蜜 raw honey 蜂蜜"],["果味糖浆","果味糖浆","糖浆与汽水","红石榴糖浆 grenadine syrup 石榴糖浆 grenadine 百香果糖浆 passion fruit syrup 覆盆子糖浆 raspberry syrup 红石榴糖浆"],["杏仁糖浆","杏仁糖浆","糖浆与汽水","杏仁糖浆（Orgeat） orgeat syrup (almond) orgeat syrup 杏仁糖浆"],["龙舌兰糖浆","龙舌兰糖浆","糖浆与汽水","龙舌兰糖浆 agave nectar"],["苏打水","苏打水","糖浆与汽水","苏打水 soda water 气泡水 无糖气泡水 club soda seltzer 苏打水"],["可乐","可乐","糖浆与汽水","可乐 cola"],["姜汁汽水／姜汁啤酒","姜汁汽水／姜汁啤酒","糖浆与汽水","姜汁啤酒（Ginger Beer） ginger beer 姜啤 姜汁啤酒 ginger beer 姜汁汽水（Ginger Ale） ginger ale 姜汁啤酒 姜汁汽水 干姜水"],["西柚汽水","西柚汽水","糖浆与汽水","粉红西柚汽水 pink grapefruit soda"],["汤力水","汤力水","糖浆与汽水","tonic water 汤力水"],["薄荷","薄荷","其他原料","薄荷 fresh mint sprigs mint leaves mint sprigs 新鲜薄荷"],["鸡蛋","鸡蛋","其他原料","蛋清 egg white raw whole egg white 蛋黄 egg yolk 蛋黄"],["淡奶油","淡奶油","其他原料","淡奶油 fresh cream cream fresh cream (chilled) 奶油 淡奶油"],["椰子奶油","椰子奶油","其他原料","椰子奶油 coconut cream"],["咖啡","咖啡","其他原料","浓缩咖啡 strong espresso 热咖啡 hot coffee"],["鲜姜","鲜姜","其他原料","鲜姜 gengibre slice quarter size sliced fresh ginger"],["罗勒","罗勒","其他原料","意大利罗勒 italian basil leaves"],["红辣椒","红辣椒","其他原料","红辣椒 thin slices red chili pepper"],["盐","盐","其他原料","盐 salt 芹菜盐 celery salt (up to taste)"],["胡椒","胡椒","其他原料","胡椒 pepper (up to taste) 黑胡椒"],["丁香","丁香","其他原料","整粒丁香 cloves"],["伍斯特辣酱油","伍斯特辣酱油","其他原料","伍斯特辣酱油 worcestershire sauce"],["辣椒酱","辣椒酱","其他原料","塔巴斯科辣椒酱 tabasco (up to taste)"],["香草提取液","香草提取液","其他原料","香草提取液 vanilla extract"],["花香调味","花香调味","其他原料","橙花水 orange flower water 接骨木花浓缩饮液 elderflower cordial 洋甘菊浓缩饮液 chamomile cordial"],["西柚肉桂预调液","西柚肉桂预调液","其他原料","Donn’s Mix（西柚肉桂预调液） donn's mix"],["果酱","果酱","其他原料","jam marmalade 橙子果酱"],["橄榄盐水","橄榄盐水","其他原料","olive brine 橄榄盐水"],["清汤","清汤","其他原料","broth beef bouillon 牛肉清汤"],["牛奶","牛奶","其他原料","milk 牛奶"],["豆蔻","豆蔻","其他原料","cardamom 豆蔻粉"]],"recipes":{"alexander":["白兰地","可可利口酒","淡奶油"],"americano":["苦味开胃酒／意式苦酒","甜味美思","苏打水"],"angel-face":["金酒","桃／杏利口酒","白兰地"],"aviation":["金酒","樱桃利口酒","柠檬","紫罗兰利口酒"],"bees-knees":["金酒","蜂蜜／蜂蜜糖浆","柠檬","橙子"],"bellini":["起泡酒","桃子"],"between-the-sheets":["朗姆酒","白兰地","橙味利口酒","柠檬"],"black-russian":["伏特加","咖啡利口酒"],"bloody-mary":["伏特加","番茄","柠檬","伍斯特辣酱油","辣椒酱","盐","胡椒"],"boulevardier":["威士忌","苦味开胃酒／意式苦酒","甜味美思"],"bramble":["金酒","柠檬","糖／基础糖浆","浆果利口酒"],"brandy-crusta":["白兰地","樱桃利口酒","橙味利口酒","柠檬","糖／基础糖浆","苦精"],"caipirinha":["卡莎萨","青柠","糖／基础糖浆"],"canchanchara":["朗姆酒","青柠","蜂蜜／蜂蜜糖浆"],"cardinale":["金酒","干味美思","苦味开胃酒／意式苦酒"],"casino":["金酒","樱桃利口酒","柠檬","苦精"],"champagne-cocktail":["起泡酒","白兰地","苦精","糖／基础糖浆"],"chartreuse-swizzle":["草本利口酒","菠萝","青柠","弗勒纳姆"],"clover-club":["金酒","果味糖浆","柠檬","鸡蛋"],"corpse-reviver-2":["金酒","橙味利口酒","白葡萄酒开胃酒","柠檬","茴香酒／苦艾酒"],"cosmopolitan":["伏特加","橙味利口酒","青柠","蔓越莓"],"cuba-libre":["朗姆酒","可乐","青柠"],"daiquiri":["朗姆酒","青柠","糖／基础糖浆"],"dark-n-stormy":["朗姆酒","姜汁汽水／姜汁啤酒"],"dons-special-daiquiri":["朗姆酒","果味糖浆","青柠","蜂蜜／蜂蜜糖浆"],"dry-martini":["金酒","干味美思"],"espresso-martini":["伏特加","咖啡利口酒","糖／基础糖浆","咖啡"],"fernandito":["苦味开胃酒／意式苦酒","可乐"],"french-75":["金酒","柠檬","糖／基础糖浆","起泡酒"],"french-connection":["白兰地","坚果利口酒"],"french-martini":["伏特加","浆果利口酒","菠萝"],"garibaldi":["苦味开胃酒／意式苦酒","橙子"],"gin-basil-smash":["金酒","柠檬","糖／基础糖浆","罗勒"],"gin-fizz":["金酒","柠檬","糖／基础糖浆","苏打水"],"grand-margarita":["特基拉","橙味利口酒","青柠"],"grasshopper":["可可利口酒","薄荷利口酒","淡奶油"],"hanky-panky":["金酒","甜味美思","苦味开胃酒／意式苦酒"],"hemingway-special":["朗姆酒","西柚","樱桃利口酒","青柠"],"horses-neck":["白兰地","姜汁汽水／姜汁啤酒"],"iba-tiki":["朗姆酒","坚果利口酒","樱桃利口酒","百香果","菠萝","青柠","鲜姜"],"illegal":["梅斯卡尔","朗姆酒","弗勒纳姆","樱桃利口酒","青柠","糖／基础糖浆"],"irish-coffee":["威士忌","咖啡","淡奶油","糖／基础糖浆"],"john-collins":["金酒","柠檬","糖／基础糖浆","苏打水"],"jungle-bird":["朗姆酒","苦味开胃酒／意式苦酒","菠萝","青柠","糖／基础糖浆"],"kir":["白葡萄酒","浆果利口酒"],"last-word":["金酒","草本利口酒","樱桃利口酒","青柠"],"lemon-drop-martini":["伏特加","橙味利口酒","柠檬"],"long-island-iced-tea":["伏特加","特基拉","朗姆酒","金酒","橙味利口酒","柠檬","糖／基础糖浆","可乐"],"mai-tai":["朗姆酒","橙味利口酒","杏仁糖浆","青柠","糖／基础糖浆"],"manhattan":["威士忌","甜味美思","苦精"],"margarita":["特基拉","橙味利口酒","青柠"],"martinez":["金酒","甜味美思","樱桃利口酒","苦精"],"mary-pickford":["朗姆酒","菠萝","樱桃利口酒","果味糖浆"],"mimosa":["橙子","起泡酒"],"mint-julep":["威士忌","薄荷","糖／基础糖浆"],"missionarys-downfall":["朗姆酒","桃／杏利口酒","青柠","蜂蜜／蜂蜜糖浆","薄荷","菠萝"],"mojito":["朗姆酒","青柠","薄荷","糖／基础糖浆","苏打水"],"monkey-gland":["金酒","橙子","茴香酒／苦艾酒","果味糖浆"],"moscow-mule":["伏特加","姜汁汽水／姜汁啤酒","青柠"],"naked-and-famous":["梅斯卡尔","草本利口酒","苦味开胃酒／意式苦酒","青柠"],"negroni":["金酒","苦味开胃酒／意式苦酒","甜味美思"],"new-york-sour":["威士忌","糖／基础糖浆","柠檬","鸡蛋","红葡萄酒"],"old-cuban":["薄荷","朗姆酒","青柠","糖／基础糖浆","苦精","起泡酒"],"old-fashioned":["威士忌","糖／基础糖浆","苦精"],"paloma":["特基拉","青柠","盐","西柚汽水"],"paper-plane":["威士忌","苦味开胃酒／意式苦酒","柠檬"],"paradise":["金酒","桃／杏利口酒","橙子"],"penicillin":["威士忌","柠檬","蜂蜜／蜂蜜糖浆","鲜姜"],"pina-colada":["朗姆酒","椰子奶油","菠萝"],"pisco-punch":["皮斯科","菠萝","糖／基础糖浆","柠檬","白葡萄酒","丁香"],"pisco-sour":["皮斯科","柠檬","糖／基础糖浆","鸡蛋"],"planters-punch":["朗姆酒","青柠","甘蔗汁"],"porn-star-martini":["伏特加","百香果利口酒","百香果","糖／基础糖浆","起泡酒"],"porto-flip":["白兰地","波特酒","鸡蛋"],"rabo-de-galo":["卡莎萨","甜味美思","苦味开胃酒／意式苦酒"],"ramos-fizz":["金酒","青柠","柠檬","糖／基础糖浆","淡奶油","鸡蛋","花香调味","香草提取液","苏打水"],"remember-the-maine":["威士忌","甜味美思","樱桃利口酒","茴香酒／苦艾酒"],"russian-spring-punch":["伏特加","柠檬","浆果利口酒","糖／基础糖浆","起泡酒"],"rusty-nail":["威士忌","威士忌蜂蜜利口酒"],"sazerac":["白兰地","茴香酒／苦艾酒","糖／基础糖浆","苦精"],"sea-breeze":["伏特加","蔓越莓","西柚"],"sex-on-the-beach":["伏特加","桃／杏利口酒","橙子","蔓越莓"],"sherry-cobbler":["雪莉酒","糖／基础糖浆","橙子","柠檬"],"sidecar":["白兰地","橙味利口酒","柠檬"],"singapore-sling":["金酒","樱桃利口酒","橙味利口酒","草本利口酒","菠萝","青柠","果味糖浆","苦精"],"south-side":["金酒","柠檬","糖／基础糖浆","薄荷"],"spicy-fifty":["伏特加","花香调味","青柠","蜂蜜／蜂蜜糖浆","红辣椒"],"spritz":["起泡酒","苦味开胃酒／意式苦酒","苏打水"],"stinger":["白兰地","薄荷利口酒"],"suffering-bastard":["白兰地","金酒","青柠","苦精","姜汁汽水／姜汁啤酒"],"tequila-sunrise":["特基拉","橙子","果味糖浆"],"three-dots-and-a-dash":["朗姆酒","弗勒纳姆","多香果利口酒","青柠","橙子","蜂蜜／蜂蜜糖浆","苦精"],"tipperary":["威士忌","甜味美思","草本利口酒","苦精"],"tommys-margarita":["特基拉","青柠","龙舌兰糖浆"],"trinidad-sour":["苦精","杏仁糖浆","柠檬","威士忌"],"tuxedo":["金酒","干味美思","樱桃利口酒","茴香酒／苦艾酒","苦精"],"ve-n-to":["格拉帕","柠檬","蜂蜜／蜂蜜糖浆","花香调味"],"vesper":["金酒","伏特加","白葡萄酒开胃酒"],"vieux-carre":["威士忌","白兰地","甜味美思","草本利口酒","苦精"],"whiskey-sour":["威士忌","柠檬","糖／基础糖浆"],"white-lady":["金酒","橙味利口酒","柠檬"],"zombie":["朗姆酒","青柠","弗勒纳姆","西柚肉桂预调液","果味糖浆","苦精","茴香酒／苦艾酒"],"gp-100-years-old-cigar":["朗姆酒","威士忌","苦味开胃酒／意式苦酒","草本利口酒","苦精","茴香酒／苦艾酒"],"gp-autumns-advent":["黄酒","白酒","雪莉酒","苦精"],"gp-aromatic-fizz":["白酒","其他果味利口酒","柠檬","姜汁汽水／姜汁啤酒"],"gp-alberto-martini":["金酒","雪莉酒","干味美思","橙味利口酒"],"gp-21st-century":["特基拉","可可利口酒","白葡萄酒开胃酒","柠檬"],"gp-freshness-lemon":["白酒","糖／基础糖浆","柠檬"],"gp-absinthe-mojito":["茴香酒／苦艾酒","青柠","糖／基础糖浆","苏打水","薄荷"],"gp-haystack":["威士忌","苦味开胃酒／意式苦酒","桃／杏利口酒","柠檬"],"gp-carrol":["白兰地","甜味美思","苦精"],"gp-delicate-tomato":["白酒","番茄","柠檬","糖／基础糖浆"],"gp-aromatic-passion-fruit":["白酒","橙子","百香果"],"gp-aromatic-pineapple":["白酒","菠萝"],"gp-lychee-aromatic":["白酒","荔枝"],"gp-harlem-no-2":["白兰地","浆果利口酒","柠檬"],"gp-physician-heal-thyself":["威士忌","雪莉酒","起泡酒"],"gp-southside-rickey":["金酒","柠檬","糖／基础糖浆","苏打水"],"gp-fancy-free":["威士忌","樱桃利口酒","苦精"],"gp-tom-collins":["金酒","柠檬","糖／基础糖浆","苏打水"],"gp-algonquin-cocktail":["威士忌","干味美思","菠萝","苦精"],"gp-aromatic-watermelon":["白酒","西瓜"],"gp-armagnac-soda":["白兰地","苏打水"],"gp-white-tonic":["白酒","青柠","苦精","汤力水"],"gp-opera":["金酒","苦味开胃酒／意式苦酒","樱桃利口酒"],"gp-millionaire-no-1":["朗姆酒","桃／杏利口酒","浆果利口酒","果味糖浆","柠檬"],"gp-feng-lady":["白酒","橙味利口酒","柠檬"],"gp-campari-shake":["苦味开胃酒／意式苦酒"],"gp-light-aroma-negroni":["白酒","白葡萄酒开胃酒","苦味开胃酒／意式苦酒","苦精"],"gp-aromatic-old-fashioned":["白酒","糖／基础糖浆","苦精","苏打水"],"gp-smoky-martini":["金酒","威士忌","干味美思"],"gp-white-spider":["伏特加","薄荷利口酒"],"gp-gin-gin-mule":["金酒","青柠","糖／基础糖浆","姜汁汽水／姜汁啤酒","薄荷"],"gp-whisky-float":["威士忌"],"gp-aromatic-sour":["白酒","柠檬","糖／基础糖浆"],"gp-naked-lady":["朗姆酒","甜味美思","桃／杏利口酒","柠檬","果味糖浆"],"gp-dogs-nose":["金酒","啤酒"],"gp-francis-albert":["威士忌","金酒"],"gp-kamikaze":["伏特加","橙味利口酒","青柠"],"gp-scorpion":["朗姆酒","白兰地","杏仁糖浆","橙子","柠檬"],"gp-oriental":["威士忌","甜味美思","橙味利口酒","柠檬"],"gp-ping-pong":["浆果利口酒","紫罗兰利口酒","柠檬"],"gp-fallen-angel":["金酒","青柠","薄荷利口酒","苦精"],"gp-snowball":["奶油利口酒","青柠","姜汁汽水／姜汁啤酒"],"gp-jasmine":["金酒","橙味利口酒","苦味开胃酒／意式苦酒","柠檬"],"gp-perfect-manhattan":["威士忌","干味美思","甜味美思","苦精"],"gp-gin-buck":["金酒","柠檬","姜汁汽水／姜汁啤酒"],"gp-vodka-martini":["伏特加","干味美思"],"gp-gin-and-it":["金酒","甜味美思","苦精"],"gp-hair-of-the-dog":["威士忌","淡奶油","蜂蜜／蜂蜜糖浆"],"gp-abbey":["金酒","白葡萄酒开胃酒","橙子","苦精"],"gp-sloe-gin-fizz":["浆果利口酒","金酒","柠檬","糖／基础糖浆","苏打水"],"gp-salome":["金酒","干味美思","苦味开胃酒／意式苦酒"],"gp-a1":["金酒","橙味利口酒","柠檬","果味糖浆"],"gp-take-five":["伏特加","草本利口酒","青柠"],"gp-bannockburn":["威士忌","番茄","青柠","糖／基础糖浆","胡椒"],"gp-shamrock":["威士忌","干味美思","草本利口酒","薄荷利口酒"],"gp-china-blue":["其他果味利口酒","橙味利口酒","西柚","青柠"],"gp-ideal":["金酒","干味美思","甜味美思","樱桃利口酒","西柚"],"gp-three-mile-limit":["白兰地","朗姆酒","果味糖浆","柠檬"],"gp-lychee-martini":["伏特加","其他果味利口酒","荔枝","青柠"],"gp-cherry-blossom":["白兰地","樱桃利口酒","橙味利口酒","柠檬","果味糖浆"],"gp-moon-river":["威士忌","橙味利口酒","西柚"],"gp-earthquake":["金酒","威士忌","茴香酒／苦艾酒"],"gp-kings-valley":["威士忌","橙味利口酒","柠檬"],"gp-caruso":["金酒","干味美思","薄荷利口酒"],"gp-black-velvet":["啤酒","起泡酒"],"gp-churchill":["威士忌","橙味利口酒","甜味美思","柠檬"],"gp-jfk":["金酒","雪莉酒","橙味利口酒","苦精"],"gp-corpse-reviver-no-1":["白兰地","甜味美思"],"gp-vodka-amaretto-sour":["伏特加","坚果利口酒","柠檬","糖／基础糖浆"],"gp-red-eye":["番茄","啤酒"],"gp-miami":["朗姆酒","薄荷利口酒","青柠"],"gp-negroni-punch":["预调尼克罗尼","柠檬","橙子","苹果","梨"],"gp-golden-cadillac":["草本利口酒","可可利口酒","淡奶油"],"gp-dirty-martini":["金酒","干味美思","橄榄盐水"],"gp-negroni-sour":["预调尼克罗尼","柠檬"],"gp-silent-third":["威士忌","橙味利口酒","柠檬"],"gp-affinity":["威士忌","甜味美思","干味美思","苦精"],"gp-classic":["白兰地","橙味利口酒","樱桃利口酒","柠檬"],"gp-orange-blossom":["金酒","橙子","苦精"],"gp-quarter-deck":["朗姆酒","雪莉酒","青柠"],"gp-champagne-julep":["起泡酒","糖／基础糖浆","薄荷"],"gp-negroni-highball":["预调尼克罗尼",["苏打水","汤力水"]],"gp-balalaika":["伏特加","橙味利口酒","青柠"],"gp-brooklyn":["威士忌","干味美思","樱桃利口酒","苦味开胃酒／意式苦酒"],"gp-french-95":["威士忌","柠檬","糖／基础糖浆","起泡酒"],"gp-east-india":["白兰地","橙味利口酒","菠萝","苦精"],"gp-zaza":["金酒","苦味开胃酒／意式苦酒"],"gp-yukiguni":["伏特加","橙味利口酒","青柠"],"gp-widows-kiss":["白兰地","草本利口酒","苦精"],"gp-pegu-club":["金酒","橙味利口酒","柠檬","苦精"],"gp-monte-carlo":["威士忌","草本利口酒","苦精"],"gp-blue-moon":["金酒","柠檬","紫罗兰利口酒"],"gp-bartender":["金酒","干味美思","雪莉酒","苦味开胃酒／意式苦酒","橙味利口酒"],"gp-ford":["金酒","干味美思","草本利口酒","苦精"],"gp-gold-rush":["威士忌","柠檬","蜂蜜／蜂蜜糖浆"],"gp-japanese":["白兰地","杏仁糖浆","苦精"],"gp-breakfast-martini":["金酒","橙味利口酒","柠檬","果酱"],"gp-white-negroni":["金酒","苦味开胃酒／意式苦酒","白葡萄酒开胃酒"],"gp-air-mail":["朗姆酒","青柠","糖／基础糖浆","起泡酒"],"gp-aromatic-martini":["金酒","橙味利口酒","白酒"],"gp-czarina":["伏特加","干味美思","桃／杏利口酒"],"gp-shanghai":["朗姆酒","青柠","茴香酒／苦艾酒","果味糖浆"],"gp-moutai-godfather":["白酒","坚果利口酒","苦精"],"gp-scarlett-ohara":["其他果味利口酒","蔓越莓"],"gp-silver-bullet":["金酒","草本利口酒","柠檬"],"gp-hot-toddy":["威士忌","蜂蜜／蜂蜜糖浆","柠檬"],"gp-charlie-chaplin":["浆果利口酒","桃／杏利口酒","青柠"],"gp-broadway-thirst":["特基拉","橙子"],"gp-grog":["朗姆酒","蜂蜜／蜂蜜糖浆","柠檬"],"gp-brown-derby":["威士忌","西柚","蜂蜜／蜂蜜糖浆"],"gp-godmother":["伏特加","坚果利口酒"],"gp-harvey-wallbanger":["伏特加","橙子","草本利口酒"],"gp-nevada":["朗姆酒","西柚","青柠","苦精"],"gp-coral":["朗姆酒","桃／杏利口酒","西柚","柠檬"],"gp-honeymoon":["白兰地","草本利口酒","橙味利口酒","柠檬"],"gp-carib":["朗姆酒","菠萝","青柠"],"gp-valencia":["桃／杏利口酒","橙子","青柠","苦精"],"gp-rob-roy":["威士忌","甜味美思","苦精"],"gp-champs-elysees":["白兰地","草本利口酒","柠檬","苦精"],"gp-bijou":["金酒","草本利口酒","甜味美思","苦精"],"gp-mockingbird":["特基拉","薄荷利口酒","青柠"],"gp-ice-breaker":["特基拉","橙味利口酒","西柚","果味糖浆"],"gp-gin-rickey":["金酒","苏打水","青柠"],"gp-b-and-b":["白兰地","草本利口酒"],"gp-golden-dream":["草本利口酒","橙味利口酒","橙子","淡奶油"],"gp-death-in-the-afternoon":["起泡酒","茴香酒／苦艾酒"],"gp-bobby-burns":["威士忌","甜味美思","草本利口酒"],"gp-olympic":["白兰地","橙味利口酒","橙子"],"gp-little-princess":["朗姆酒","甜味美思"],"gp-matador":["特基拉","菠萝","青柠"],"gp-chrysanthemum":["干味美思","草本利口酒","茴香酒／苦艾酒"],"gp-sledge-hammer":["伏特加","青柠","糖／基础糖浆"],"gp-shirley-temple":["柠檬","果味糖浆","糖／基础糖浆","姜汁汽水／姜汁啤酒"],"gp-around-the-world":["金酒","薄荷利口酒","菠萝"],"gp-screwdriver":["伏特加","橙子"],"gp-polar-shortcut":["朗姆酒","干味美思","樱桃利口酒","橙味利口酒"],"gp-suze-tonic":["苦味开胃酒／意式苦酒","柠檬","汤力水"],"gp-parisian":["金酒","干味美思","浆果利口酒"],"gp-spring-feeling":["金酒","草本利口酒","青柠"],"gp-old-pal":["威士忌","苦味开胃酒／意式苦酒","干味美思"],"gp-m-30-rain":["伏特加","青柠","其他果味利口酒","橙味利口酒"],"gp-gypsy":["伏特加","草本利口酒","苦精"],"gp-harvard-cooler":["白兰地","柠檬","糖／基础糖浆","苏打水"],"gp-bay-breeze":["伏特加","菠萝","蔓越莓"],"gp-bull-shot":["伏特加","清汤","青柠","胡椒"],"gp-blood-and-sand":["威士忌","橙子","樱桃利口酒","甜味美思"],"gp-brandy-sour":["白兰地","柠檬","糖／基础糖浆","苏打水"],"gp-salty-dog":["伏特加","西柚","苦精"],"gp-absinthe-cocktail":["茴香酒／苦艾酒","苦精"],"gp-xyz":["朗姆酒","橙味利口酒","柠檬"],"gp-gibson":["金酒","干味美思"],"gp-spumoni":["苦味开胃酒／意式苦酒","西柚","汤力水"],"gp-eggnog":["其他烈酒","牛奶","淡奶油","鸡蛋","糖／基础糖浆","豆蔻"],"gp-green-alaska":["金酒","草本利口酒","苦精"],"gp-hunter":["威士忌","樱桃利口酒"],"gp-yokohama":["金酒","伏特加","橙子","果味糖浆","茴香酒／苦艾酒"],"gp-godfather":["威士忌","坚果利口酒","苦精"],"gp-20th-century":["金酒","可可利口酒","白葡萄酒开胃酒","柠檬"],"gp-el-diablo":["特基拉","浆果利口酒","青柠","姜汁汽水／姜汁啤酒"],"gp-whisky-highball":["威士忌","苏打水"],"gp-adonis":["雪莉酒","甜味美思","苦精"],"gp-up-to-date":["威士忌","雪莉酒","橙味利口酒","苦精"],"gp-french-cactus":["特基拉","橙味利口酒","苦精"],"gp-gimlet":["金酒","柠檬","糖／基础糖浆"],"gp-jack-rose":["白兰地","青柠","糖／基础糖浆","石榴"],"gp-bamboo":["雪莉酒","干味美思","苦精"],"gp-champagne-negroni":["预调尼克罗尼","起泡酒"],"gp-el-presidente":["朗姆酒","甜味美思","苦精"],"gp-gin-and-tonic":["金酒","柠檬","汤力水"]},"aliases":{"Goslings 朗姆酒":"朗姆酒","Havana Club Profundo 朗姆酒":"朗姆酒","Havana Club Smoky 朗姆酒":"朗姆酒","乐加维林 16 年苏格兰威士忌":"威士忌","君度":"橙味利口酒","金万利":"橙味利口酒","金巴利":"苦味开胃酒／意式苦酒","阿佩罗":"苦味开胃酒／意式苦酒","昂格斯特拉苦精":"苦精","芳香苦精（未指定品牌）":"苦精","佩乔德苦精":"苦精","马拉斯奇诺樱桃利口酒（Luxardo）":"樱桃利口酒","Sangue Morlacco 樱桃利口酒":"樱桃利口酒","Luxardo 樱桃白兰地利口酒":"樱桃利口酒","绿色查特酒":"草本利口酒","黄色查特酒":"草本利口酒","Lillet Blanc（丽蕾白）":"白葡萄酒开胃酒","本笃会利口酒（Bénédictine）":"草本利口酒","Frangelico 榛子利口酒":"坚果利口酒","保乐茴香酒（Pernod）":"茴香酒／苦艾酒","契纳尔":"苦味开胃酒／意式苦酒","诺尼诺苦味酒":"苦味开胃酒／意式苦酒","杜林标":"威士忌蜂蜜利口酒","柠檬果肉／切片":"柠檬","青柠果肉／切片":"青柠","伦敦干金酒":"金酒","干金酒":"金酒","老汤姆金酒":"金酒","金酒（未指定风格）":"金酒","古巴白朗姆酒":"朗姆酒","白朗姆酒":"朗姆酒","牙买加金朗姆酒":"朗姆酒","深色朗姆酒":"朗姆酒","陈年白朗姆酒":"朗姆酒","烟熏朗姆酒":"朗姆酒","古巴朗姆酒":"朗姆酒","德梅拉拉朗姆酒":"朗姆酒","波多黎各金朗姆酒":"朗姆酒","混合陈年朗姆酒":"朗姆酒","牙买加朗姆酒":"朗姆酒","牙买加深色朗姆酒":"朗姆酒","陈年朗姆酒":"朗姆酒","马提尼克甘蔗汁朗姆酒":"朗姆酒","马提尼克糖蜜朗姆酒":"朗姆酒","黑糖蜜朗姆酒":"朗姆酒","古巴甘蔗蒸馏酒（Aguardiente）":"朗姆酒","朗姆酒（未指定风格）":"朗姆酒","牙买加高酒精度白朗姆酒":"朗姆酒","黑麦威士忌":"威士忌","波本威士忌":"威士忌","泥煤风味苏格兰威士忌":"威士忌","爱尔兰威士忌":"威士忌","调和苏格兰威士忌":"威士忌","苏格兰威士忌（未指定风格）":"威士忌","香草风味伏特加":"伏特加","柠檬风味伏特加":"伏特加","干邑":"白兰地","白兰地（未指定风格）":"白兰地","卡尔瓦多斯苹果白兰地":"白兰地","100% 龙舌兰特基拉":"特基拉","特基拉（未指定 100% 龙舌兰）":"特基拉","Espadín 梅斯卡尔":"梅斯卡尔","梅斯卡尔（未指定品种）":"梅斯卡尔","白格拉帕":"格拉帕","青柠汁":"青柠","柠檬汁":"柠檬","橙子果肉／切片":"橙子","橙汁":"橙子","菠萝果肉／切片":"菠萝","菠萝汁":"菠萝","西柚汁":"西柚","蔓越莓汁":"蔓越莓","百香果果泥":"百香果","白桃果泥":"桃子","番茄汁":"番茄","三秒橙酒（Triple Sec）":"橙味利口酒","柑橘库拉索利口酒":"橙味利口酒","白兰地基底橙味利口酒":"橙味利口酒","马拉斯奇诺樱桃利口酒":"樱桃利口酒","深色樱桃利口酒":"樱桃利口酒","红色苦味开胃酒":"苦味开胃酒／意式苦酒","轻苦橙味开胃酒":"苦味开胃酒／意式苦酒","菲奈特":"苦味开胃酒／意式苦酒","洋蓟苦味利口酒":"苦味开胃酒／意式苦酒","意式草本苦味利口酒（Amaro）":"苦味开胃酒／意式苦酒","甜红味美思":"甜味美思","甜味美思（官网未标颜色）":"甜味美思","芳香苦精":"苦精","新奥尔良风格芳香苦精":"苦精","橙味苦精":"苦精","普罗塞克":"起泡酒","香槟":"起泡酒","起泡酒（未指定类型）":"起泡酒","设拉子红葡萄酒":"红葡萄酒","马尔贝克红葡萄酒":"红葡萄酒","干白葡萄酒":"白葡萄酒","白葡萄酒基底开胃酒":"白葡萄酒开胃酒","阿蒙蒂亚雪莉":"雪莉酒","帕洛科塔多雪莉":"雪莉酒","茶色波特酒":"波特酒","绿色草本利口酒":"草本利口酒","黄色草本利口酒":"草本利口酒","蜂蜜草本利口酒":"草本利口酒","苦艾酒":"茴香酒／苦艾酒","法式茴香开胃酒":"茴香酒／苦艾酒","杏仁风味利口酒（Amaretto）":"坚果利口酒","榛子利口酒":"坚果利口酒","杏子白兰地利口酒":"桃／杏利口酒","桃味利口酒（Peach Schnapps）":"桃／杏利口酒","蜜桃白兰地利口酒":"桃／杏利口酒","黑加仑利口酒":"浆果利口酒","覆盆子利口酒":"浆果利口酒","黑莓利口酒（Crème de Mûre）":"浆果利口酒","白色薄荷利口酒":"薄荷利口酒","绿色薄荷利口酒":"薄荷利口酒","棕色可可利口酒":"可可利口酒","白色可可利口酒":"可可利口酒","弗勒纳姆（Falernum）":"弗勒纳姆","苏格兰威士忌基底蜂蜜利口酒":"威士忌蜂蜜利口酒","基础糖浆":"糖／基础糖浆","砂糖":"糖／基础糖浆","方糖":"糖／基础糖浆","德梅拉拉糖浆":"糖／基础糖浆","糖粉":"糖／基础糖浆","香草糖":"糖／基础糖浆","蜂蜜糖浆":"蜂蜜／蜂蜜糖浆","生蜂蜜":"蜂蜜／蜂蜜糖浆","红石榴糖浆":"果味糖浆","百香果糖浆":"果味糖浆","覆盆子糖浆":"果味糖浆","杏仁糖浆（Orgeat）":"杏仁糖浆","姜汁啤酒（Ginger Beer）":"姜汁汽水／姜汁啤酒","姜汁汽水（Ginger Ale）":"姜汁汽水／姜汁啤酒","粉红西柚汽水":"西柚汽水","蛋清":"鸡蛋","蛋黄":"鸡蛋","浓缩咖啡":"咖啡","热咖啡":"咖啡","意大利罗勒":"罗勒","芹菜盐":"盐","整粒丁香":"丁香","塔巴斯科辣椒酱":"辣椒酱","橙花水":"花香调味","接骨木花浓缩饮液":"花香调味","洋甘菊浓缩饮液":"花香调味","Donn’s Mix（西柚肉桂预调液）":"西柚肉桂预调液"}}</script>
-<script>(() => {
+<script>
+(() => {
   'use strict';
-
-  const search = document.querySelector('#cocktail-search');
-  const main = document.querySelector('#library');
-  const base = document.querySelector('#base-filter');
-  const technique = document.querySelector('#method-filter');
-  const count = document.querySelector('#result-count');
-  const reset = document.querySelector('#reset-filters');
-  const empty = document.querySelector('#empty-results');
-  const menu = document.querySelector('#menu-toggle');
-  const mobile = window.matchMedia('(max-width: 760px)');
+  const $ = (selector, root = document) => root.querySelector(selector);
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+  const search = $('#cocktail-search');
+  const count = $('#result-count');
+  const reset = $('#reset-filters');
+  const empty = $('#empty-results');
+  const results = $('#results');
+  const library = $('#library');
+  const order = $('#order');
+  const dual = $('#dual');
+  const stock = $('#stock-filter');
   const cards = Array.from(document.querySelectorAll('.recipe'));
-  const nav = new Map(
-    Array.from(document.querySelectorAll('.nav-list a')).map(link => [link.hash.slice(1), link])
-  );
-  const catalogSection = document.querySelector('#all-cocktails');
-  const catalogGroup = document.querySelector('.nav-group');
-  const catalogCount = catalogGroup.querySelector('.nav-count');
+  const narrow = matchMedia('(max-width: 1050px)');
+  const phone = matchMedia('(max-width: 740px)');
+  const filterDialog = $('#filter-dialog');
+  const filters = $('#filters');
   const simplify = value => value.normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[’'‘-]/g, '')
     .toLocaleLowerCase();
   const pantryPanel = document.querySelector('#my-ingredients');
-  const pantryShortcut = document.querySelector('.pantry-link');
+  const pantryShortcut = document.querySelector('#pantry-open');
   const pantryCategories = document.querySelector('#pantry-categories');
   const pantryQuery = document.querySelector('#pantry-search');
   const pantryList = document.querySelector('#pantry-list');
@@ -3397,7 +3535,6 @@ svg { display: block; }
     button.setAttribute('aria-pressed', String(!group));
     pantryCategories.append(button);
   }
-  pantryPanel.hidden = pantryShortcut.hidden = false;
 
   function searchPantry() {
     const query = simplify(pantryQuery.value).trim();
@@ -3439,105 +3576,372 @@ svg { display: block; }
   function showPantryResults(visible) {
     pantryToggle.checked = usePantry;
     pantryToggle.disabled = pantryClear.disabled = !pantryStock.size;
-    let message = '勾选家里有的原料大类';
-    if (pantryStock.size) {
-      message = '已选 ' + pantryStock.size + ' 种' +
-        (usePantry ? ' · 当前显示 ' + visible + ' 款' : ' · 筛选已暂停');
-    }
-    pantryState.textContent = message;
-    pantryView.hidden = !usePantry || !visible;
+
+    $('#stock-count').hidden = !pantryStock.size;
+    $('#stock-count').textContent = pantryStock.size;
+    stock.checked = usePantry;
+    pantryState.textContent = '已选 ' + pantryStock.size + ' 种';
+    pantryView.hidden = false;
     pantryView.textContent = '查看 ' + visible + ' 款酒';
-    emptyMessage.textContent = usePantry && visible === 0
-      ? '没有找到原料大类齐全的酒款。可以继续勾选原料，或暂停「仅显示原料齐全」。'
+    emptyMessage.textContent = usePantry && !visible
+      ? '没有符合这些条件的酒款。可以补选原料，或取消「仅看原料齐全」。'
       : noMatchesMessage;
   }
 
-  const index = cards.map(card => ({
-    card,
-    link: nav.get(card.id),
-    terms: simplify(card.textContent + ' ' + card.dataset.keywords),
-    base: card.dataset.base.split('、'),
-    technique: card.dataset.method.split('、'),
-    requirements: pantryData.recipes[card.dataset.recipeKey || card.id.slice(4)],
-  }));
-  let wasFiltered = false;
-  let firstVisible;
-  let currentPlayer;
-
-  function updateResults() {
-    const words = simplify(search.value).trim().split(/\s+/).filter(Boolean);
-    const active = Boolean(words.length || base.value || technique.value || usePantry);
-    let visible = 0;
-    firstVisible = null;
-
-    for (const item of index) {
-      const match = words.every(word => item.terms.includes(word)) &&
-        (!base.value || item.base.includes(base.value)) &&
-        (!technique.value || item.technique.includes(technique.value)) &&
-        (!usePantry || canMake(item));
-      item.card.hidden = !match;
-      item.link.parentElement.hidden = !match;
-      if (!match) {
-        if (currentPlayer && item.card.contains(currentPlayer)) currentPlayer.open = false;
-        continue;
-      }
-      firstVisible ||= item.card;
-      visible += 1;
-    }
-    catalogGroup.hidden = catalogSection.hidden = visible === 0;
-    catalogCount.textContent = visible;
-    if (active && !wasFiltered) {
-      catalogGroup.dataset.wasOpen = String(catalogGroup.open);
-      catalogGroup.open = true;
-    }
-    if (!active && wasFiltered) catalogGroup.open = catalogGroup.dataset.wasOpen === 'true';
-    count.textContent = active ? visible + ' / ' + cards.length + ' 款' : '全部 ' + cards.length + ' 款';
-    reset.hidden = !active;
-    empty.hidden = visible !== 0;
-    showPantryResults(visible);
-    wasFiltered = active;
+  // Keep the original label intact when the amount is unspecified or unusual.
+  function measure(text) {
+    const suffix = text.match(/(?:约?\s*(?:\d+(?:[./–]\d+)?|几|[½¼])\s*(?:ml|fl oz|dash|滴|吧勺|茶匙|汤匙|克|薄?片|枚|块|颗|个|瓣|根|粒|杯|枝|勺|朵|小匙|瓶|条|叶|撮|喷|张|支|盎司|份)|少许|适量|大量|半[个块]|各半片|几滴|一撮|一小把|按口味|补足|补满|至杯中七分满|（(?:用?量未标|按口味|\d+ ml)）)(?:（[^）]+）|榨汁)?$/);
+    return suffix && suffix.index ? [text.slice(0, suffix.index).trim(), suffix[0].trim()] : [text, ''];
   }
 
+  const favorites = ['iba-negroni', 'iba-white-lady', 'iba-mojito', 'iba-whiskey-sour',
+    'iba-margarita', 'iba-dry-martini', 'iba-daiquiri', 'iba-old-fashioned',
+    'iba-manhattan', 'gp-gin-and-tonic', 'iba-cosmopolitan', 'iba-espresso-martini'];
+  const baseNames = ['金酒','威士忌','朗姆酒','伏特加','白兰地','龙舌兰','开胃酒与利口酒',
+    '葡萄酒与起泡酒','白酒','啤酒','梅斯卡尔','卡莎萨','皮斯科','格拉帕','黄酒','其他烈酒','无酒精'];
+  const baseAliases = ['gin 琴酒 杜松子酒','whiskey whisky','rum 兰姆酒','vodka','brandy 干邑','tequila 特基拉'];
+  const methodNames = ['摇和','搅拌','直调','捣压','浮层','搅打','旋搅','沉底'];
+  const methodAliases = ['shake 摇荡 摇壶','stir','build 兑和','muddle','float','blend','swizzle','sink'];
+  const index = cards.map(card => {
+    const title = $('h3',card);
+    const name = title.textContent;
+    const english = $('.recipe-en',card)?.textContent || '';
+    const iba = card.id.startsWith('iba-');
+    const gp = $('.gaopeng-panel',card);
+    const spec = $('.recipe-spec',card);
+    const bases = card.dataset.base.replace('特基拉','龙舌兰').split('、');
+    const methods = card.dataset.method.split('、');
+    const aliases = iba
+      ? ($('.name-note',card)?.textContent.match(/^别名\s*([^·]+)/)?.[1] || '') + ' ' + (gp?.querySelector('summary').textContent.match(/（(.+)）/)?.[1] || '')
+      : simplify(card.dataset.keywords.split(card.dataset.method).pop()).trim().slice(english.length);
+    const ingredients = Array.from(spec.querySelectorAll('li'), li => measure(li.textContent)[0].replace(/（.*?）/g,''));
+    const link = element('a','row');
+    link.tabIndex = -1;
+    link.href = '#' + card.id;
+    const label = element('span','row-name');
+    label.append(element('strong','',name));
+    if (english) label.append(element('span','en',english));
+    const traits = element('span','traits');
+    traits.append(element('span','',bases.join('、')),element('span','',methods.join('、')));
+    const preview = element('span','preview',ingredients.slice(0,3).join(' · '));
+    preview.title = ingredients.join(' · ');
+    link.append(label,traits,preview);
+    const extra = [...bases, ...bases.map(k => baseAliases[baseNames.indexOf(k)]),
+      ...methods.map(k => methodAliases[methodNames.indexOf(k)])].join(' ');
+    const names = [simplify(name), simplify(english)];
+    const favorite = favorites.indexOf(card.id);
+    const terms = simplify([card.dataset.keywords,card.dataset.base,card.dataset.method,
+      spec.textContent, gp?.textContent, $('.variant-panel',card)?.textContent,extra].join(' '));
+    return { card, link, name, iba, gp, spec, bases, methods, names,
+      english: english || name, aliases: simplify(aliases), terms, titleId: title.id,
+      favorite: favorite < 0 ? Infinity : favorite,
+      requirements: pantryData.recipes[card.dataset.recipeKey || card.id.slice(4)] };
+  });
+
+  const baseButtons = new Map();
+  const methodButtons = new Map();
+  let base = '', method = '', active, visible = [], currentPlayer;
+  const bottlePaths = [
+    'M9 3h6v5l3 3v10H6V11l3-3zM6 12h12M6 18h12',
+    'M9 3h6v5l4 2v10H5V10l4-2zM5 14l14-3M5 18l14-3',
+    'M10 2h4v6q5 2 5 7l-2 6H7l-2-6q0-5 5-7zM6 13h12M7 17h10',
+    'M10 2h4v7l2 3v9H8v-9l2-3zM8 14h8',
+    'M10 3h4v5l5 6q2 4-3 7H8q-5-3-3-7l5-6zM5 15h14',
+    'M9 3h6v7l4 2-2 9H7l-2-9 4-2zM10 14l1 5m3-5-1 5'
+  ];
+  baseNames.forEach((name, i) => {
+    const button = element('button','base');
+    if (i < 6) button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+bottlePaths[i]+'"/></svg>';
+    button.append(name,element('span','',String(index.filter(item => item.bases.includes(name)).length)));
+    button.onclick = () => { base = base === name ? '' : name; updateResults(); };
+    baseButtons.set(name,button);
+    $(i < 6 ? '#popular' : '#others').append(button);
+  });
+  for (const name of methodNames) {
+    const button = element('button','method',name);
+    button.onclick = () => { method = method === name ? '' : name; updateResults(); };
+    methodButtons.set(name,button);
+    $('#methods').append(button);
+  }
+
+  // A multi-word search may span fields. Rank by the weakest field first.
+  function relevance(item, query, words) {
+    if (!query) return 0;
+    if (item.names.includes(query)) return 0;
+    if (item.names.some(name => name.startsWith(query))) return 1;
+    let score = 2;
+    for (const word of words) {
+      if (item.names.some(name => name.includes(word))) continue;
+      if (item.aliases.includes(word)) score = Math.max(score,3);
+      else if (item.terms.includes(word)) score = 4;
+      else return Infinity;
+    }
+    return score;
+  }
+
+  function chip(label, remove) {
+    if (!label) return;
+    const button = element('button','chip');
+    button.append(element('span','',label), ' ×');
+    button.setAttribute('aria-label','取消筛选 ' + label);
+    button.onclick = () => {
+      const next = button.nextElementSibling || button.previousElementSibling;
+      remove();
+      updateResults();
+      (next && Array.from($('#chips').children).find(c => c.textContent === next.textContent) || search).focus();
+    };
+    $('#chips').append(button);
+  }
+  function disablePantry() {
+    if (usePantry) { usePantry = false; savePantry(); }
+  }
   function clearFilters() {
-    search.value = base.value = technique.value = '';
-    if (usePantry) {
-      usePantry = false;
-      savePantry();
-    }
+    base = method = search.value = '';
+    dual.checked = false;
+    disablePantry();
     updateResults();
+    if (!filterDialog.open) search.focus();
   }
-
-  function setDrawer(open, restoreFocus = false) {
-    document.body.classList.toggle('drawer-open', open);
-    menu.setAttribute('aria-expanded', String(open));
-    main.inert = open;
-    if (open) requestAnimationFrame(() => {
-      if (document.body.classList.contains('drawer-open')) search.focus();
+  const alphabet = new Intl.Collator('en',{sensitivity:'base',numeric:true});
+  function updateResults(target = null, restoring = false) {
+    const query = simplify(search.value).trim();
+    const words = query.split(/\s+/);
+    visible = index.filter(item => {
+      if ((base && !item.bases.includes(base)) || (method && !item.methods.includes(method)) ||
+          (dual.checked && !item.gp) || (usePantry && !canMake(item))) return false;
+      item.score = relevance(item,query,words);
+      return isFinite(item.score);
     });
-    if (!open && restoreFocus && mobile.matches) menu.focus();
+    visible.sort((a,b) => a.score - b.score ||
+      (order.value === 'default' && a.favorite - b.favorite) ||
+      (order.value === 'za' ? -1 : 1) * alphabet.compare(a.english,b.english));
+    results.replaceChildren(...visible.map(item => item.link));
+    if (visible.length) setTabStop(visible[0].link);
+    results.scrollTop = 0;
+    count.textContent = visible.length + ' 款';
+    $('#apply').textContent = '查看 ' + visible.length + ' 款酒';
+    empty.hidden = !!visible.length;
+    results.hidden = !visible.length;
+    $('#chips').replaceChildren();
+    chip(search.value.trim(), () => search.value = '');
+    chip(base, () => base = '');
+    chip(method, () => method = '');
+    chip(dual.checked && '双版本', () => dual.checked = false);
+    chip(usePantry && '原料齐全',disablePantry);
+    reset.disabled = !$('#chips').childElementCount;
+    for (const [key, button] of baseButtons) button.setAttribute('aria-pressed',key === base);
+    for (const [key, button] of methodButtons) button.setAttribute('aria-pressed',key === method);
+    showPantryResults(visible.length);
+    select(visible.includes(target) ? target : visible[0], !!target);
+    if (!restoring) history.replaceState(state(), '', location.pathname + location.search);
   }
 
-  function selectActive() {
-    const id = location.hash.slice(1);
-    for (const [key, link] of nav) {
-      if (key === id) {
-        link.setAttribute('aria-current', 'location');
-        catalogGroup.open = true;
-      } else {
-        link.removeAttribute('aria-current');
+
+  // Each digit is the 1-based row of the original recipe. A dash reserves a gap.
+  // Only the comparison view changes order. Single versions keep the source order.
+  const pairs = {
+    'angel-face':['123','132'], aviation:['1234','1324'], 'bees-knees':['1234','132-'],
+    bellini:['12--','4123'], 'between-the-sheets':['1234','2134'],
+    'bloody-mary':['1-2345-','1243-56'], boulevardier:['123-','1324'],
+    caipirinha:['12-3','1423'], 'champagne-cocktail':['12345','2134-'],
+    'clover-club':['123-4','13245'], 'corpse-reviver-2':['12345','13245'],
+    cosmopolitan:['1234','1342'], 'cuba-libre':['123-','1324'], daiquiri:['1-23','1234'],
+    'dark-n-stormy':['12-','132'], 'espresso-martini':['1234','12-3'],
+    grasshopper:['123','213'], 'hemingway-special':['1234','1324'], kir:['12','21'],
+    'long-island-iced-tea':['12345678','423156-7'], mimosa:['12','21'],
+    'mint-julep':['1234','1432'], mojito:['1-2345','123645'],
+    'naked-and-famous':['1234','1324'], 'new-york-sour':['12345','132-4'],
+    'old-cuban':['123456','512346'], 'old-fashioned':['1-23-4','123456'],
+    paloma:['1234--','13-245'], 'paper-plane':['1234','1324'],
+    penicillin:['12345','15234'], 'rusty-nail':['1-2-','1234'],
+    sazerac:['1-234','12534'], 'singapore-sling':['12345678','13246578'], spritz:['123-','2134']
+  };
+  function arrange(item, comparing) {
+    const columns = item.columns;
+    const mapping = comparing && pairs[item.card.id.slice(4)];
+    // Fall back to the source order if either list changes length.
+    const plan = mapping && mapping.every((side, i) =>
+      side.replaceAll('-','').length === columns[i].rows.length) ? mapping : null;
+    const size = Math.max(...columns.map(({rows}) => rows.length));
+    const length = plan ? plan[0].length : size;
+    item.spec.style.setProperty('--rows',length);
+    item.spec.style.setProperty('--total',length + 4);
+    columns.forEach(({list,rows}, i) => {
+      const layout = plan ? [...plan[i]].map(n => rows[Number(n)-1]) : Array.from(rows);
+      if (comparing) while (layout.length < size) layout.push(null);
+      list.replaceChildren(...layout.map(row => row || element('li','gap','—')));
+    });
+  }
+
+  function setVersion(item, version) {
+    const comparing = version === 'both';
+    item.card.classList.toggle('compare',comparing);
+    for (const button of item.card.querySelectorAll('.versions button')) {
+      button.setAttribute('aria-pressed',button.value === version);
+    }
+    for (const col of item.columns) col.node.hidden = !comparing && col.id !== version;
+    arrange(item,comparing);
+    item.version = version;
+    const video = $('.video-panel',item.card);
+    video.choice = item.gp && version !== 'both' ? item.columns.find(col => col.id === version).provider : null;
+    if (video.open && video.choice) load(video,video.choice);
+  }
+
+  function prepare(item) {
+    const {card,iba,gp,spec} = item;
+    const head = $('.recipe-header',card);
+    const meta = $('.recipe-meta',card);
+    const art = $('#bar-tools').content.cloneNode(true);
+    head.append(art);
+    meta.replaceChildren(element('span','',card.dataset.base),element('span','',card.dataset.method));
+    head.firstElementChild.append(meta);
+    const nameNote = $('.name-note',card);
+    const photo = $('.photo-body',card);
+    if (photo) {
+      const expand = element('button','photo');
+      const panel = photo.closest('details');
+      expand.setAttribute('aria-label',panel.querySelector('summary').textContent);
+      const img = $('img',photo);
+      const reveal = () => { if (img.naturalWidth) expand.classList.add('ready'); };
+      img.onload = reveal;
+      img.loading = 'eager';
+      expand.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>';
+      expand.prepend(img);
+      expand.onclick = () => {
+        const box = $('#lightbox');
+        const contents = $('div',box);
+        contents.replaceChildren(img.cloneNode());
+        if ($('.credit',photo)) contents.append($('.credit',photo).cloneNode(true));
+        box.showModal();
+      };
+      if (nameNote && $('.credit a',photo)) nameNote.append(' · ', $('.credit a',photo).cloneNode(true));
+      panel.remove();
+      head.append(expand);
+      reveal();
+    }
+    const extras = $('.recipe-extras',card);
+    const video = $('.video-panel',card);
+    $('summary',video).insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0ZM10 8l6 4-6 4z"/></svg>');
+    extras.prepend(video);
+    if (nameNote) {
+      const info = element('details','accordion');
+      info.append(element('summary','','别名与译名说明'),nameNote);
+      extras.append(info);
+    }
+    item.columns = [];
+    const mainList = $('ul',spec);
+    const steps = $('.recipe-steps',spec);
+    const variants = element('div','versions');
+    variants.setAttribute('role','group');
+    variants.setAttribute('aria-label','配方版本');
+    function addButton(id,label) {
+      const button = element('button','',label);
+      if (id === 'both') button.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM12 4v16M6 9h3m6 0h3m-12 4h3m6 0h3"/></svg>');
+      button.value = id;
+      button.onclick = () => setVersion(item,id);
+      variants.append(button);
+    }
+    function column(id,label,list,notes) {
+      const node = element('section','version');
+      const rows = Array.from(list.children);
+      const title = element('h4','version-name',label);
+      const caption = element('div','caption','原料');
+      caption.append(element('span','','用量'));
+      const credit = $('.credit',notes);
+      const source = element('div','source');
+      source.append(credit);
+      const provider = Array.from(video.querySelectorAll('.media-choice')).find(button =>
+        id === 'iba' ? button.dataset.provider === 'youtube' : button.textContent.includes('高鹏'));
+      if (provider && gp) {
+        const play = element('button','watch',provider.dataset.provider === 'youtube' ? 'YouTube 视频' : '高鹏视频');
+        play.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0ZM10 8l6 4-6 4z"/></svg>');
+        play.onclick = () => {
+          video.choice = provider;
+          if (video.open) load(video,provider);
+          else video.open = true;
+          $('summary',video).focus({preventScroll:true});
+          video.scrollIntoView({block:'nearest'});
+        };
+        source.append(play);
+      }
+      node.append(title,caption,list,notes,source);
+      item.columns.push({id,node,list,rows,provider});
+    }
+    column(iba ? 'iba' : 'gp',iba ? 'IBA' : '调酒师高鹏',mainList,steps);
+    if (gp) {
+      const notes = element('div','recipe-steps');
+      notes.append(element('h4','','配方说明'),$('.gaopeng-note',gp),$('.credit',gp));
+      column('gp',$('summary',gp).textContent.replace('调酒师高鹏配方','高鹏'),$('ul',gp),notes);
+      gp.remove();
+      addButton('iba','IBA');
+      addButton('gp','高鹏');
+      addButton('both','对照');
+      head.after(variants);
+    }
+    spec.replaceChildren(...item.columns.map(col => col.node));
+    for (const li of card.querySelectorAll('.ingredient-list li')) {
+      const [name,amount] = measure(li.textContent);
+      if (amount) li.replaceChildren(element('span','',name),' ',element('span','amount',amount));
+    }
+    setVersion(item,iba ? 'iba' : 'gp');
+  }
+
+  function select(item, explicit) {
+    if (active !== item) {
+      if (active) {
+        const video = $('.video-panel',active.card);
+        video.open = false;
+        unload(video);
+        active.card.hidden = true;
+        active.link.removeAttribute('aria-current');
+      }
+      active = item;
+      $('#no-recipe').hidden = !!item;
+      if (item) {
+        if (!item.columns) prepare(item);
+        item.card.hidden = false;
+        item.link.setAttribute('aria-current','location');
       }
     }
+    document.body.classList.toggle('reading',!!(explicit && item));
+    library.scrollTop = 0;
   }
-
-  function jumpTo(card) {
-    if (!card) return;
-    setDrawer(false);
-    if (location.hash !== '#' + card.id) history.pushState(null, '', '#' + card.id);
-    selectActive();
-    card.focus({preventScroll: true});
-    card.scrollIntoView({block: 'start'});
+  function state() {
+    return {q:search.value, base, method, dual:dual.checked, order:order.value,
+      pantry:usePantry, scroll:results.scrollTop, id:active?.card.id};
   }
-
+  function openRecipe(item, keyboard) {
+    if (!item) return;
+    if (location.hash !== '#' + item.card.id) {
+      history.replaceState(state(),'');
+      history.pushState(null,'','#' + item.card.id);
+    }
+    select(item,true);
+    history.replaceState(state(),'');
+    if (keyboard || phone.matches) library.focus({preventScroll:true});
+  }
+  function readLocation() {
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch {}
+    const saved = history.state;
+    const item = id && index.find(i => i.card.id === id || i.titleId === id);
+    if (saved) {
+      search.value = saved.q;
+      base = saved.base;
+      method = saved.method;
+      dual.checked = saved.dual;
+      order.value = saved.order;
+      usePantry = saved.pantry && !!pantryStock.size;
+    }
+    if (item && !canMake(item)) usePantry = false;
+    if (item && !saved) { base = method = search.value = ''; dual.checked = false; }
+    updateResults(item,true);
+    if (!item && saved?.id) select(visible.find(i => i.card.id === saved.id) || visible[0],false);
+    if (item) setTabStop(item.link);
+    if (saved) results.scrollTop = saved.scroll;
+    else if (item) item.link.scrollIntoView({block:'nearest'});
+    if (id === 'my-ingredients' || id === 'source-note') document.getElementById(id).showModal();
+  }
   pantryCategories.addEventListener('click', event => {
     const button = event.target.closest('.pantry-category');
     if (!button) return;
@@ -3570,6 +3974,7 @@ svg { display: block; }
     updateResults();
   });
   pantryClear.addEventListener('click', () => {
+    if (!confirm('清空已选的所有原料？')) return;
     pantryStock.clear();
     usePantry = false;
     for (const input of pantryOptions.values()) input.checked = false;
@@ -3577,70 +3982,100 @@ svg { display: block; }
     updateResults();
     pantryQuery.focus();
   });
-  pantryView.addEventListener('click', () => {
-    if (!firstVisible) return;
-    firstVisible.focus({preventScroll: true});
-    firstVisible.scrollIntoView({block: 'start'});
-  });
 
-  search.addEventListener('input', event => {
-    if (!event.isComposing) updateResults();
-  });
-  search.addEventListener('compositionend', updateResults);
-  search.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && !event.isComposing) {
-      event.preventDefault();
-      jumpTo(firstVisible);
+  pantryView.onclick = () => {
+    pantryPanel.close();
+    if (filterDialog.open) filterDialog.close();
+    (visible[0]?.link || $('button',empty)).focus();
+  };
+  pantryShortcut.onclick = () => pantryPanel.showModal();
+  $('#help').onclick = () => $('#source-note').showModal();
+  stock.onchange = () => {
+    if (!pantryStock.size) {
+      stock.checked = false;
+      pantryPanel.showModal();
+    } else {
+      usePantry = stock.checked;
+      savePantry();
+      updateResults();
     }
-  });
-  base.addEventListener('change', updateResults);
-  technique.addEventListener('change', updateResults);
-  reset.addEventListener('click', () => {
+  };
+  dual.onchange = order.onchange = () => updateResults();
+  reset.onclick = $('button',empty).onclick = clearFilters;
+  function positionFilters() {
+    filterDialog.close();
+    (narrow.matches ? filterDialog : $('#rail')).append(filters);
+  }
+  positionFilters();
+  narrow.addEventListener('change',positionFilters);
+  $('#open-filters').onclick = () => filterDialog.showModal();
+  for (const dialog of document.querySelectorAll('dialog')) {
+    dialog.addEventListener('click',event => {
+      if (event.target.closest('[data-close]')) dialog.close();
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+  }
+  function backToList() {
+    document.body.classList.remove('reading');
+    history.replaceState(state(),'',location.pathname + location.search);
+    active?.link.focus({preventScroll:true});
+  }
+  $('#back').onclick = backToList;
+  $('.brand').onclick = event => {
+    event.preventDefault();
+    order.value = 'default';
     clearFilters();
-    search.focus();
-  });
-  empty.querySelector('.reset-main').addEventListener('click', clearFilters);
-  menu.addEventListener('click', () => setDrawer(!document.body.classList.contains('drawer-open'), true));
-  document.querySelectorAll('.drawer-close, .drawer-shade').forEach(button =>
-    button.addEventListener('click', () => setDrawer(false, true))
-  );
-  mobile.addEventListener('change', () => setDrawer(false));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && document.body.classList.contains('drawer-open')) setDrawer(false, true);
-  });
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
-    if (link === pantryShortcut) {
+  };
+  search.oninput = event => { if (!event.isComposing) updateResults(); };
+  search.oncompositionend = () => updateResults();
+  search.onkeydown = event => {
+    if (event.isComposing) return;
+    if (event.key === 'Enter') { event.preventDefault(); openRecipe(visible[0],true); }
+    if (event.key === 'ArrowDown') {
       event.preventDefault();
-      setDrawer(false);
-      pantryPanel.open = true;
-      pantryPanel.querySelector('summary').focus({preventScroll: true});
-      pantryPanel.scrollIntoView({block: 'start'});
-      return;
+      if (phone.matches) document.body.classList.remove('reading');
+      visible[0]?.link.focus();
     }
-    const recipe = document.getElementById(link.hash.slice(1));
-    if (recipe && recipe.classList.contains('recipe')) {
+  };
+  document.addEventListener('keydown',event => {
+    if (event.isComposing || $('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === '/' && !event.target.matches('input,select,textarea')) {
       event.preventDefault();
-      if (recipe.hidden) clearFilters();
-      jumpTo(recipe);
-    } else if (link.closest('.sidebar')) {
-      setDrawer(false, true);
+      search.focus();
+      search.select();
     }
+    if (event.key === 'Escape' && phone.matches && document.body.classList.contains('reading')) backToList();
   });
-  window.addEventListener('hashchange', () => {
-    const target = index.find(item => '#' + item.card.id === location.hash);
-    if (target?.card.hidden) {
-      clearFilters();
-      target.card.scrollIntoView({block: 'start'});
+  function setTabStop(link) {
+    const previous = $('a[tabindex="0"]',results);
+    if (previous) previous.tabIndex = -1;
+    link.tabIndex = 0;
+  }
+  results.addEventListener('focusin', event => {
+    if (event.target.matches('a')) setTabStop(event.target);
+  });
+  results.onclick = event => {
+    const link = event.target.closest('a');
+    if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    openRecipe(visible.find(item => item.link === link),event.detail === 0);
+  };
+  results.onkeydown = event => {
+    const pos = visible.findIndex(item => item.link === event.target);
+    if (pos < 0) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const next = pos + (event.key === 'ArrowDown' ? 1 : -1);
+      if (next < 0) search.focus();
+      else visible[next]?.link.focus();
     }
-    selectActive();
-  });
-  const linkedRecipe = index.find(item => '#' + item.card.id === location.hash);
-  if (usePantry && linkedRecipe && !canMake(linkedRecipe)) usePantry = false;
-  updateResults();
-  selectActive();
-
+  };
+  history.scrollRestoration = 'manual';
+  window.addEventListener('popstate',readLocation);
+  for (const card of cards) card.hidden = true;
   function unload(panel) {
     panel.querySelector('.video-slot').replaceChildren();
     if (currentPlayer === panel) currentPlayer = null;
@@ -3678,13 +4113,16 @@ svg { display: block; }
     const preferred = choices.find(choice => choice.dataset.preferred === 'true') ||
       (location.protocol === 'file:' && choices.find(choice => choice.dataset.provider === 'bilibili' && !choice.dataset.variant));
     panel.addEventListener('toggle', () => {
-      if (panel.open) load(panel, preferred || choices[0]);
+      if (panel.open) load(panel, panel.choice || preferred || choices[0]);
       else unload(panel);
     });
     for (const choice of choices) {
-      choice.addEventListener('click', () => load(panel, choice));
+      choice.addEventListener('click', () => { panel.choice = choice; load(panel, choice); });
     }
   }
+
+  document.body.classList.add('loaded');
+  readLocation();
 })();
 </script>
 </body>
